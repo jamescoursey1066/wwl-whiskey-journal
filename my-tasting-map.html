@@ -340,6 +340,8 @@
     text-transform: uppercase;
   }
   .spec-line b { color: var(--ink-soft); font-weight: 600; }
+  .spec-line .tier { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0; text-align: center; color: #fff; vertical-align: 1px; }
+  .tier.tS{background:#d4af37;color:#3a2d00;} .tier.tA{background:#4a7c4a;} .tier.tB{background:#5b8def;} .tier.tC{background:#c9a36b;color:#2a1d0a;} .tier.tD{background:#a86a4a;} .tier.tE{background:#8a4a3a;} .tier.tF{background:#9b3838;}
 
   @media print {
     body { background: var(--paper); }
@@ -994,7 +996,11 @@ function tidy(tags) { return tags; }
     if (r.rating != null) spec.push('<b>Rated ' + esc(r.rating) + '</b>');
     // EU score as shown on My Catalog (passed in the link from there).
     const eu = params.get('eu');
-    if (eu && /^-?\d+(\.\d+)?$/.test(eu)) spec.push('<b>' + esc((params.get('abbr') || 'EU').slice(0, 12)) + ' ' + esc(eu) + '</b>');
+    if (eu && /^-?\d+(\.\d+)?$/.test(eu)) {
+      const tier = (params.get('tier') || '').toUpperCase();
+      spec.push('<b>' + esc((params.get('abbr') || 'EU').slice(0, 12)) + ' ' + esc(eu) + '</b>' +
+        (/^[SABCDEF]$/.test(tier) ? '<span class="tier t' + tier + '" title="Tier ' + tier + '">' + tier + '</span>' : ''));
+    }
     if (r.bbb) spec.push(esc(r.bbb));
     $('mSpec').innerHTML = spec.join(' &middot; ');
     const d = (r.event_date || r.created_at || '').slice(0, 10).split('-');

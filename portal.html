@@ -1188,7 +1188,7 @@
   // The map shows the same EU score as this row, so pass it along rather than recompute it there.
   function mapUrl(x){
     var u='my-tasting-map.html?id='+encodeURIComponent(x.src.id);
-    if(x.eu!=null && EU) u+='&eu='+encodeURIComponent(x.eu.toFixed(2))+'&abbr='+encodeURIComponent(EU.abbrev||'EU');
+    if(x.eu!=null && EU) u+='&eu='+encodeURIComponent(x.eu.toFixed(2))+'&abbr='+encodeURIComponent(EU.abbrev||'EU')+(x.tier?'&tier='+x.tier:'');
     return u;
   }
   function openNoteFor(x){
