@@ -32,7 +32,8 @@ window.WWL_EVENTS = [
       { name: "Old Charter Oak Finest Oak Kentucky Straight Bourbon Whiskey", msrp: 149.99, category: "Kentucky Straight Bourbon", mashbill: "Buffalo Trace Mash Bill #1 (low-rye); exact percentages undisclosed", age: "No age statement", proof: "95", barrel: "Air-seasoned American white oak (Quercus alba) from Canton Cooperage" },
       { name: "Heaven Hill Grain to Glass Chinquapin LE Wheated Bourbon Whiskey", category: "Kentucky Straight Bourbon (wheated)", mashbill: "52% corn / 35% wheat / 13% malted barley", age: "7 years", proof: "105", barrel: "Chinquapin oak (Quercus muehlenbergii) from Independent Stave Company" },
       { name: "Found North Cask Strength Single Barrel, Season 4 French Oak", category: "Canadian Whisky (single barrel, cask strength)", mashbill: "71% corn / 29% wheat", age: "8 years (blend of 8- to 21-year components)", proof: "117.5", barrel: "Limousin oak (Quercus robur) from Kelvin Cooperage" }
-    ]
+    ],
+    pairing: "guides/over-a-barrel-food-pairing-guide.pdf"
   },
   {
     name: "Go With The Grain", date: "2027-02-07",
