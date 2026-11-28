@@ -836,12 +836,9 @@
     }
   }
 
+  // Under the Event/Expression pickers: only the edit instruction, shown when a saved tasting is loaded.
   function showSpecs(evName, exprName, loaded){
-    var x=findExpr(findEvent(evName), exprName), bits=[];
-    if(loaded) bits.push('Editing your saved tasting'+(mode()==='saved' ? ' from '+evName : ''));
-    if(x){ if(x.category)bits.push(x.category); if(x.mashbill)bits.push(x.mashbill); if(x.age)bits.push(x.age); if(x.proof)bits.push(x.proof+' proof'); }
-    else if(evName && evName!==OTHER_EVENT && findEvent(evName) && exprName) bits.push('Tasting details announced closer to the event.');
-    fSpecs.textContent=bits.join('  ·  ');
+    fSpecs.textContent = loaded ? 'Edit your saved tasting' : '';
   }
 
   function setEditing(id){
