@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Buhloh.buzz — Interactive Flavor Wheel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper:        #F4ECDA;
+    --paper-soft:   #FAF6EC;
+    --paper-deep:   #E8DCC1;
+    --ink:          #1A1410;
+    --ink-soft:     #3D332B;
+    --ink-mute:     #6B5E52;
+    --gold:         #CC9900;
+    --gold-soft:    #E8C76A;
+    --brown:        #996633;
+    --brown-deep:   #5C3A1E;
+    --display:      "Cinzel", "Perpetua Titling MT", Georgia, serif;
+    --serif:        "Cormorant Garamond", "Perpetua", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(204,153,0,0.06), transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(153,102,51,0.05), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 56px 32px 80px;
+  }
+
+  /* Header lockup ------------------------------------------------ */
+  header.lockup {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .eyebrow {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--brown);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .eyebrow span.dot {
+    display: inline-block;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    vertical-align: middle;
+    margin: -3px 14px 0;
+  }
+  h1.title {
+    font-family: var(--display);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1;
+    margin: 0;
+  }
+  .rule {
+    width: 96px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px auto 18px;
+    border: 0;
+  }
+  .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--brown);
+    margin: 0;
+  }
+  .meta {
+    margin-top: 14px;
+    font-family: var(--serif);
+    color: var(--ink-mute);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta b { color: var(--ink-soft); font-weight: 600; }
+
+  /* Wheel surface ----------------------------------------------- */
+  .wheel-frame {
+    margin: 32px auto 0;
+    background: var(--paper-soft);
+    border: 1.5px solid var(--gold);
+    box-shadow:
+      0 1px 2px rgba(26,20,16,0.08),
+      0 24px 64px rgba(26,20,16,0.10);
+    padding: 24px;
+    aspect-ratio: 1 / 1;
+    max-width: 1400px;
+    position: relative;
+  }
+  .wheel-frame::before,
+  .wheel-frame::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 0.5px solid rgba(153,102,51,0.35);
+    pointer-events: none;
+  }
+  .wheel-frame::after {
+    inset: 14px;
+    border: 0.5px solid rgba(204,153,0,0.30);
+  }
+
+  svg.wheel { display: block; width: 100%; height: auto; }
+
+  /* SVG type styles --------------------------------------------- */
+  .l1-text {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    fill: #FAF6EC;
+    font-size: 28px;
+  }
+  .l2-text {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--brown-deep);
+    font-size: 20px;
+  }
+  .l3-text {
+    font-family: var(--serif);
+    font-weight: 600;
+    fill: var(--ink);
+    font-size: 16px;
+  }
+  .center-line-1 {
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    fill: var(--brown);
+    font-size: 14px;
+  }
+  .center-line-2 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    fill: var(--ink);
+    font-size: 30px;
+  }
+  .center-line-3 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    fill: var(--brown);
+    font-size: 18px;
+  }
+
+  /* Footer / legend --------------------------------------------- */
+  .legend {
+    margin: 32px auto 0;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px 24px;
+  }
+  .legend-row {
+    display: flex; align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .legend-row b {
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .swatch {
+    width: 14px; height: 14px; flex: 0 0 14px;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+  .legend-row span.count { color: var(--ink-mute); font-size: 13px; }
+
+  footer.colophon {
+    margin-top: 56px;
+    text-align: center;
+    color: var(--ink-mute);
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  footer.colophon b { color: var(--ink-soft); font-weight: 600; }
+
+  /* Highlight states for tasting map -------------------------- */
+  .wedge { transition: filter 180ms cubic-bezier(.4,0,.2,1), opacity 180ms; cursor: default; }
+  /* Dim everything by default; tagged elements get amplified */
+  svg.wheel.has-tasting .wedge:not(.is-tagged):not(.is-group) { opacity: 0.18; filter: saturate(0.35); }
+  svg.wheel.has-tasting .wedge.l3.is-group:not(.is-tagged) { opacity: 0.55; filter: saturate(0.8); }
+  svg.wheel.has-tasting .l1-text:not(.is-tagged),
+  svg.wheel.has-tasting .l2-text:not(.is-tagged),
+  svg.wheel.has-tasting .l3-text:not(.is-tagged):not(.is-group) { opacity: 0.32; }
+  svg.wheel.has-tasting .l3-text.is-group:not(.is-tagged) { opacity: 0.75; }
+  svg.wheel.has-tasting .src-band { opacity: 0.35; }
+  svg.wheel.has-tasting .wedge.is-tagged.l3 { filter: saturate(1.25) brightness(0.95); }
+  svg.wheel.has-tasting .wedge.is-tagged.l1 { filter: saturate(1.05) brightness(1.0); }
+  svg.wheel.has-tasting .l3-text.is-tagged { fill: var(--ink); font-weight: 700; }
+  svg.wheel.has-tasting .l2-text.is-tagged { fill: var(--brown-deep); }
+  svg.wheel.has-tasting .l1-text.is-tagged { fill: #FAF6EC; }
+
+  /* Tasting notes panel --------------------------------------- */
+  .notes {
+    margin: 36px auto 0;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .note-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--gold);
+    padding: 24px 26px 26px;
+    position: relative;
+  }
+  .note-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 0.5px solid rgba(153,102,51,0.25);
+    pointer-events: none;
+  }
+  .note-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 10px;
+  }
+  .note-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--paper-soft);
+    letter-spacing: 0;
+    flex: 0 0 28px;
+  }
+  .note-marker.nose   { background: #5C3A1E; }
+  .note-marker.palate { background: #B85A2B; }
+  .note-marker.finish { background: #1A1410; }
+  .note-title {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    font-size: 18px;
+    margin: 0;
+  }
+  .note-rule { width: 36px; height: 1px; background: var(--gold); border: 0; margin: 4px 0 14px; }
+  .note-body {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.45;
+    margin: 0 0 14px;
+  }
+  .note-tags {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 6px 6px;
+  }
+  .note-tags li {
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    font-size: 11px;
+    padding: 4px 9px;
+    color: var(--ink-soft);
+    background: var(--paper-deep);
+    border: 0.5px solid var(--brown);
+  }
+  @media (max-width: 900px) {
+    .notes { grid-template-columns: 1fr; }
+  }
+
+  /* Phase legend pinned in header ----------------------------- */
+  .phase-key {
+    display: inline-flex;
+    gap: 22px;
+    margin-top: 18px;
+    align-items: center;
+  }
+  .phase-key span {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .phase-key i {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Bottle / spec line --------------------------------------- */
+  .spec-line {
+    margin-top: 18px;
+    color: var(--ink-mute);
+    font-family: var(--serif);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .spec-line b { color: var(--ink-soft); font-weight: 600; }
+
+  @media print {
+    body { background: var(--paper); }
+    .wheel-frame { box-shadow: none; }
+  }
+
+  /* rev. 11·27·2026 additions ---------------------------------- */
+  .l1-text.l1-radial { letter-spacing: 0.14em; }
+  .src-band { transition: opacity 180ms; }
+  svg.wheel.has-hover .wedge:not(.is-hot) { opacity: 0.32; }
+  svg.wheel.has-hover .l1-text:not(.is-hot),
+  svg.wheel.has-hover .l2-text:not(.is-hot),
+  svg.wheel.has-hover .l3-text:not(.is-hot) { opacity: 0.32; }
+  .wedge.is-hot { filter: brightness(1.06); }
+  .note-tags li.group { background: transparent; border: 0.5px dashed var(--brown); font-style: italic; }
+  .note-tags li.group::after { content: " \2022 group"; text-transform: none; letter-spacing: 0.02em; color: var(--ink-mute); font-family: var(--serif); font-size: 12px; }
+  .source-key { margin: 26px auto 0; max-width: 1200px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 24px; }
+  .source-key-title { grid-column: 1 / -1; margin: 0 0 4px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.18em; font-size: 13px; color: var(--brown); text-align: center; }
+  .source-row { display: grid; grid-template-columns: 22px auto 1fr; column-gap: 8px; align-items: baseline; font-family: var(--serif); color: var(--ink-soft); font-size: 15px; }
+  .source-row b { font-family: var(--display); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); font-size: 13px; }
+  .source-row .count { color: var(--ink-mute); font-size: 13px; }
+  .source-chip { width: 22px; height: 8px; border-radius: 2px; display: inline-block; align-self: center; }
+  .source-note { grid-column: 2 / -1; color: var(--ink-mute); font-size: 14px; font-style: italic; }
+  .group-key { margin-top: 14px; font-family: var(--serif); font-style: italic; color: var(--ink-mute); font-size: 14px; }
+  .group-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--ink-soft); vertical-align: -1px; margin: 0 6px 0 0; }
+  .legend-row b { white-space: nowrap; }
+
+  /* ---------- Interactive wheel ---------- */
+  .stage { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr); gap: 28px; align-items: start; margin-top: 32px; }
+  .stage .wheel-frame { margin: 0; max-width: none; min-width: 0; width: 100%; }
+  svg.wheel { overflow: visible; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .wedge.l2, .wedge.l3, .l2-text, .l3-text { cursor: pointer; }
+  .hv { fill: none; stroke: #CC9900; stroke-linejoin: round; pointer-events: none; }
+  .hv.strong { fill: rgba(255,250,235,0.22); stroke-width: 3.5; }
+  .hv.soft { fill: rgba(255,250,235,0.12); stroke-width: 1.4; }
+  .ring { fill: none; stroke-linejoin: round; stroke-width: 3.6; pointer-events: none; }
+  .phase-pip, .phase-pip-label { pointer-events: none; }
+  .wedge.sel { filter: saturate(1.3) brightness(0.95); }
+  .l3-text.sel, .l2-text.sel { font-weight: 700; }
+  .center-line-2 { transition: fill 120ms; }
+
+  .panel { position: sticky; top: 16px; display: grid; gap: 14px; min-width: 0; }
+  .panel-title { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: 16px; color: var(--ink); margin: 0; }
+  .hint { margin: 0; min-height: 2.6em; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.35; color: var(--brown); }
+  .domains { display: grid; gap: 12px; }
+  .domain { background: var(--paper-soft); border: 1px solid rgba(204,153,0,0.55); padding: 14px 16px 12px; position: relative; display: grid; gap: 10px; min-width: 0; transition: box-shadow 150ms, border-color 150ms; }
+  .domain.active { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 10px 28px rgba(26,20,16,0.10); }
+  .domain-head { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+  .domain-head:focus-visible, .btn:focus-visible, .chip button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .domain-head .note-title { flex: 1; }
+  .domain-count { font-family: var(--display); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+  .domain-state { font-family: var(--display); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brown); }
+  .domain:not(.active) .domain-state { visibility: hidden; }
+  .domain textarea { width: 100%; min-height: 78px; resize: vertical; background: var(--paper); color: var(--ink); border: 1px solid rgba(153,102,51,0.45); padding: 8px 10px; font-family: var(--serif); font-size: 17px; line-height: 1.4; }
+  .domain textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips:empty::before { content: "No flavors picked yet"; font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink-mute); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; padding: 3px 3px 3px 8px; color: var(--ink-soft); background: var(--paper-deep); border: 0.5px solid var(--brown); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--brown)); flex: 0 0 8px; }
+  .chip.group { background: transparent; border-style: dashed; }
+  .chip.group .dot { border-radius: 2px; }
+  .chip.group em { font-family: var(--serif); font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--ink-mute); }
+  .chip button { border: 0; background: none; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 5px; color: var(--ink-mute); }
+  .chip button:hover { color: var(--ink); }
+  .domain-foot { display: flex; justify-content: flex-end; }
+  .btn { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; padding: 8px 12px; color: var(--ink); background: var(--paper-soft); border: 1px solid var(--brown); cursor: pointer; }
+  .btn:hover { background: var(--paper-deep); }
+  .btn.primary { background: var(--brown-deep); color: var(--paper-soft); border-color: var(--brown-deep); }
+  .btn.primary:hover { background: var(--ink); }
+  .btn.quiet { border-color: transparent; background: none; padding: 4px 6px; color: var(--ink-mute); }
+  .panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .embed header.lockup, .embed .legend, .embed .source-key, .embed footer.colophon { display: none; }
+  .embed .page { padding: 16px; }
+  .embed .stage { margin-top: 0; }
+
+  @media (max-width: 1000px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .panel { position: static; order: -1; }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 24px 16px 48px; }
+    .wheel-frame { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="lockup">
+      <p class="eyebrow">Buhloh.buzz <span class="dot"></span> World Whiskey League</p>
+      <h1 class="title">Whiskey Flavor Wheel</h1>
+      <hr class="rule" />
+      <p class="tagline">"Pick a box. Click what you taste."</p>
+      <p class="meta"><b>104</b> flavors &middot; <b>33</b> groups &middot; <b>10</b> families &middot; revised <b>11&middot;27&middot;2026</b></p>
+    </header>
+
+    <div class="stage">
+    <div class="wheel-frame">
+      <svg class="wheel" id="wheel" viewBox="0 0 1600 1600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Whiskey flavor wheel">
+        <!-- generated by JS -->
+      </svg>
+    </div>
+    <aside class="panel" aria-label="Tasting notes">
+      <h2 class="panel-title">Build your tasting</h2>
+      <p class="hint" id="hint" role="status" aria-live="polite"></p>
+      <div class="domains" id="domains" role="radiogroup" aria-label="Flavor domain to add to"></div>
+      <div class="panel-actions">
+        <button type="button" class="btn primary" id="btnCopy">Copy notes</button>
+        <button type="button" class="btn" id="btnExample">Load example</button>
+      </div>
+    </aside>
+    </div>
+
+    <section class="legend" id="legend"></section>
+    <section class="source-key" id="source-key"></section>
+
+    <footer class="colophon">
+      <b>Buhloh.buzz Whiskey Flavor Wheel</b> &nbsp;&middot;&nbsp;
+      Sanctioned vocabulary for the World Whiskey League &nbsp;&middot;&nbsp;
+      Revised 11&middot;27&middot;2026
+    </footer>
+  </main>
+
+<script>
+//============================================================
+// DATA — Buhloh.buzz Whiskey Flavor Wheel, rev. 11·27·2026
+// l1 = family · l2 = group · l3 = leaf · src = where the flavor comes from
+//============================================================
+const RAW = [
+  {l1:"Floral",l2:"Flower",l3:"Rose",src:"Ferment"},{l1:"Floral",l2:"Flower",l3:"Violet",src:"Ferment"},{l1:"Floral",l2:"Flower",l3:"Wildflower",src:"Ferment"},
+  {l1:"Floral",l2:"Perfumed",l3:"Blossom",src:"Ferment"},{l1:"Floral",l2:"Perfumed",l3:"Perfume",src:"Ferment"},
+  {l1:"Fruity",l2:"Stone",l3:"Cherry",src:"Ferment"},{l1:"Fruity",l2:"Stone",l3:"Apricot",src:"Ferment"},{l1:"Fruity",l2:"Stone",l3:"Plum",src:"Ferment"},{l1:"Fruity",l2:"Stone",l3:"Peach",src:"Ferment"},
+  {l1:"Fruity",l2:"Orchard",l3:"Apple",src:"Ferment"},{l1:"Fruity",l2:"Orchard",l3:"Pear",src:"Ferment"},
+  {l1:"Fruity",l2:"Berry",l3:"Red Berry",src:"Ferment"},{l1:"Fruity",l2:"Berry",l3:"Dark Berry",src:"Ferment"},
+  {l1:"Fruity",l2:"Citrus",l3:"Lemon",src:"Ferment"},{l1:"Fruity",l2:"Citrus",l3:"Orange",src:"Ferment"},{l1:"Fruity",l2:"Citrus",l3:"Grapefruit",src:"Ferment"},
+  {l1:"Fruity",l2:"Tropical",l3:"Banana",src:"Ferment"},{l1:"Fruity",l2:"Tropical",l3:"Pineapple",src:"Ferment"},{l1:"Fruity",l2:"Tropical",l3:"Bubble Gum",src:"Ferment"},
+  {l1:"Fruity",l2:"Dried",l3:"Raisin",src:"Wood"},{l1:"Fruity",l2:"Dried",l3:"Prune",src:"Wood"},{l1:"Fruity",l2:"Dried",l3:"Fig",src:"Wood"},{l1:"Fruity",l2:"Dried",l3:"Date",src:"Wood"},
+  {l1:"Cereal",l2:"Grain",l3:"Corn",src:"Grain"},{l1:"Cereal",l2:"Grain",l3:"Rye",src:"Grain"},{l1:"Cereal",l2:"Grain",l3:"Wheat",src:"Grain"},{l1:"Cereal",l2:"Grain",l3:"Malt",src:"Grain"},
+  {l1:"Cereal",l2:"Baked",l3:"Bread",src:"Grain"},{l1:"Cereal",l2:"Baked",l3:"Biscuit/Graham",src:"Grain"},{l1:"Cereal",l2:"Baked",l3:"Pastry",src:"Grain"},
+  {l1:"Cereal",l2:"Mash",l3:"Yeast",src:"Ferment"},{l1:"Cereal",l2:"Mash",l3:"Green Bean",src:"Ferment"},
+  {l1:"Earthy",l2:"Green",l3:"Hay",src:"Grain"},{l1:"Earthy",l2:"Green",l3:"Grass",src:"Grain"},{l1:"Earthy",l2:"Green",l3:"Herbal",src:"Grain"},
+  {l1:"Earthy",l2:"Ground",l3:"Mineral",src:"Ferment"},{l1:"Earthy",l2:"Ground",l3:"Mushroom",src:"Ferment"},{l1:"Earthy",l2:"Ground",l3:"Funk",src:"Ferment"},
+  {l1:"Wood",l2:"Oak",l3:"Green Oak",src:"Wood"},{l1:"Wood",l2:"Oak",l3:"Toasted Oak",src:"Wood"},{l1:"Wood",l2:"Oak",l3:"Charred Oak",src:"Wood"},
+  {l1:"Wood",l2:"Lactone",l3:"Coconut",src:"Wood"},{l1:"Wood",l2:"Lactone",l3:"Dill",src:"Wood"},
+  {l1:"Wood",l2:"Aromatic",l3:"Cedar",src:"Wood"},{l1:"Wood",l2:"Aromatic",l3:"Pine/Resin",src:"Wood"},
+  {l1:"Wood",l2:"Smoke",l3:"Wood Smoke",src:"Wood"},{l1:"Wood",l2:"Smoke",l3:"Peat Smoke",src:"Grain"},{l1:"Wood",l2:"Smoke",l3:"Medicinal",src:"Grain"},
+  {l1:"Spice",l2:"Baking",l3:"Cinnamon",src:"Wood"},{l1:"Spice",l2:"Baking",l3:"Clove",src:"Wood"},{l1:"Spice",l2:"Baking",l3:"Nutmeg",src:"Wood"},{l1:"Spice",l2:"Baking",l3:"Allspice",src:"Wood"},{l1:"Spice",l2:"Baking",l3:"Ginger",src:"Wood"},
+  {l1:"Spice",l2:"Pungent",l3:"Black Pepper",src:"Grain"},{l1:"Spice",l2:"Pungent",l3:"Hot Pepper",src:"Grain"},
+  {l1:"Spice",l2:"Cooling",l3:"Mint",src:"Wood"},{l1:"Spice",l2:"Cooling",l3:"Anise/Licorice",src:"Wood"},
+  {l1:"Spice",l2:"Rich",l3:"Leather",src:"Wood"},{l1:"Spice",l2:"Rich",l3:"Tobacco",src:"Wood"},{l1:"Spice",l2:"Rich",l3:"Coffee",src:"Wood"},{l1:"Spice",l2:"Rich",l3:"Tea",src:"Wood"},
+  {l1:"Sweet",l2:"Syrupy",l3:"Vanilla",src:"Wood"},{l1:"Sweet",l2:"Syrupy",l3:"Caramel",src:"Wood"},{l1:"Sweet",l2:"Syrupy",l3:"Brown Sugar",src:"Wood"},{l1:"Sweet",l2:"Syrupy",l3:"Molasses",src:"Wood"},{l1:"Sweet",l2:"Syrupy",l3:"Maple Syrup",src:"Wood"},
+  {l1:"Sweet",l2:"Candy",l3:"Toffee",src:"Wood"},{l1:"Sweet",l2:"Candy",l3:"Butterscotch",src:"Wood"},{l1:"Sweet",l2:"Candy",l3:"Burnt Sugar",src:"Wood"},{l1:"Sweet",l2:"Candy",l3:"Honey",src:"Wood"},{l1:"Sweet",l2:"Candy",l3:"Marshmallow",src:"Wood"},{l1:"Sweet",l2:"Candy",l3:"Icing",src:"Wood"},{l1:"Sweet",l2:"Candy",l3:"Chocolate",src:"Wood"},{l1:"Sweet",l2:"Candy",l3:"Cocoa",src:"Wood"},
+  {l1:"Sweet",l2:"Dairy",l3:"Butter",src:"Ferment"},{l1:"Sweet",l2:"Dairy",l3:"Cream/Custard",src:"Wood"},
+  {l1:"Sweet",l2:"Soda",l3:"Cream Soda",src:"Wood"},{l1:"Sweet",l2:"Soda",l3:"Cola",src:"Wood"},
+  {l1:"Sweet",l2:"Finishing",l3:"Red Wine",src:"Finishing"},{l1:"Sweet",l2:"Finishing",l3:"Fortified Wine",src:"Finishing"},{l1:"Sweet",l2:"Finishing",l3:"Brandy",src:"Finishing"},{l1:"Sweet",l2:"Finishing",l3:"Rum",src:"Finishing"},
+  {l1:"Savory",l2:"Nuts",l3:"Almond",src:"Wood"},{l1:"Savory",l2:"Nuts",l3:"Peanut",src:"Wood"},{l1:"Savory",l2:"Nuts",l3:"Hazelnut",src:"Wood"},{l1:"Savory",l2:"Nuts",l3:"Pecan",src:"Wood"},{l1:"Savory",l2:"Nuts",l3:"Walnut",src:"Wood"},
+  {l1:"Savory",l2:"Meaty",l3:"Roast Meat",src:"Ferment"},{l1:"Savory",l2:"Meaty",l3:"Smoked Meat",src:"Wood"},
+  {l1:"Structure",l2:"Texture",l3:"Thin",src:"Proof"},{l1:"Structure",l2:"Texture",l3:"Creamy",src:"Proof"},{l1:"Structure",l2:"Texture",l3:"Oily",src:"Proof"},{l1:"Structure",l2:"Texture",l3:"Waxy",src:"Proof"},{l1:"Structure",l2:"Texture",l3:"Astringent",src:"Wood"},
+  {l1:"Structure",l2:"Taste",l3:"Tart",src:"Proof"},{l1:"Structure",l2:"Taste",l3:"Bitter",src:"Proof"},{l1:"Structure",l2:"Taste",l3:"Salty",src:"Proof"},
+  {l1:"Structure",l2:"Heat",l3:"Ethanol",src:"Proof"},{l1:"Structure",l2:"Heat",l3:"Warming",src:"Proof"},
+  {l1:"Off",l2:"Sulfury",l3:"Sulfur",src:"Ferment"},{l1:"Off",l2:"Sulfury",l3:"Rubber",src:"Ferment"},
+  {l1:"Off",l2:"Chemical",l3:"Solvent",src:"Ferment"},{l1:"Off",l2:"Chemical",l3:"Metallic",src:"Ferment"},{l1:"Off",l2:"Chemical",l3:"Soapy",src:"Ferment"}
+];
+
+// Order = the order families appear, going clockwise from 12 o'clock
+const FAMILY_ORDER = ["Floral","Fruity","Cereal","Earthy","Wood","Spice","Sweet","Savory","Structure","Off"];
+
+// Graduated palette per family — L1=base, L2=mid, L3=light.
+const PALETTE = {
+  "Floral":        { l1: "#A8456E", l2: "#C77897", l3: "#E8C2D1" },
+  "Fruity":        { l1: "#B85A2B", l2: "#D9874E", l3: "#F1C9A6" },
+  "Cereal":        { l1: "#C29632", l2: "#D9B45E", l3: "#EFD9A0" },
+  "Earthy": { l1: "#7A8A3A", l2: "#A1AC68", l3: "#D2D6A8" },
+  "Wood":          { l1: "#5C3A1E", l2: "#8A684A", l3: "#C2A98E" },
+  "Spice":         { l1: "#9C3A2C", l2: "#BD6B5C", l3: "#E2B4A8" },
+  "Sweet":         { l1: "#B8722A", l2: "#D29D5A", l3: "#EED2A7" },
+  "Savory":        { l1: "#7A2E25", l2: "#9F5C53", l3: "#D2A89F" },
+  "Structure":     { l1: "#506876", l2: "#7E94A0", l3: "#BFCCD3" },
+  "Off":           { l1: "#5F4B66", l2: "#897790", l3: "#C4B7CB" }
+};
+
+// Source key — the thin band at the base of the leaf ring.
+const SOURCES = [
+  { key: "Grain",   color: "#C9A227", note: "Mash bill: corn, rye, wheat, malt, peated malt" },
+  { key: "Ferment", color: "#7B4F8C", note: "Yeast, fermentation and the still" },
+  { key: "Wood",    color: "#4A2C14", note: "The barrel: toast, char and oak extractives" },
+  { key: "Finishing", color: "#8A2432", note: "Prior contents and finishing casks" },
+  { key: "Proof",   color: "#2F6A86", note: "Strength, texture and taste" }
+];
+const SOURCE_COLOR = Object.fromEntries(SOURCES.map(s => [s.key, s.color]));
+
+//============================================================
+// GROUP DATA
+//============================================================
+function buildTree() {
+  const fam = new Map();
+  for (const r of RAW) {
+    if (!fam.has(r.l1)) fam.set(r.l1, { name: r.l1, subs: new Map() });
+    const f = fam.get(r.l1);
+    if (!f.subs.has(r.l2)) f.subs.set(r.l2, { name: r.l2, leaves: [] });
+    f.subs.get(r.l2).leaves.push({ name: r.l3, src: r.src });
+  }
+  return FAMILY_ORDER.map(name => ({ name, subs: [...fam.get(name).subs.values()] }));
+}
+const TREE = buildTree();
+
+//============================================================
+// GEOMETRY
+//============================================================
+const CX = 800, CY = 800;
+const R_INNER_HOLE = 140;
+const R_L1_OUT     = 360;
+const R_L2_OUT     = 540;
+const R_L3_OUT     = 780;
+const BAND         = 11;     // source band width at the base of the leaf ring
+const START_CLOCK  = 0;
+
+function clockToRotateDeg(clockAngle) { return clockAngle - 90; }
+function polar(r, clockAngle) {
+  const a = (clockAngle - 90) * Math.PI / 180;
+  return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+}
+function annularSector(rIn, rOut, a1, a2) {
+  const [x1, y1] = polar(rOut, a1);
+  const [x2, y2] = polar(rOut, a2);
+  const [x3, y3] = polar(rIn,  a2);
+  const [x4, y4] = polar(rIn,  a1);
+  const large = (a2 - a1) > 180 ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} `
+       + `A ${rOut} ${rOut} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} `
+       + `L ${x3.toFixed(2)} ${y3.toFixed(2)} `
+       + `A ${rIn} ${rIn} 0 ${large} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+}
+function arcPath(r, a1, a2, dir = 1) {
+  if (dir === -1) [a1, a2] = [a2, a1];
+  const [x1, y1] = polar(r, a1);
+  const [x2, y2] = polar(r, a2);
+  const sweep = dir === 1 ? 1 : 0;
+  const large = Math.abs(a2 - a1) > 180 ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} ${sweep} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
+//============================================================
+// LAYOUT — every leaf gets the same arc
+//============================================================
+const TOTAL_LEAVES = RAW.length;
+let cursor = START_CLOCK;
+const layout = [];
+for (const fam of TREE) {
+  const leafCount = fam.subs.reduce((s, sub) => s + sub.leaves.length, 0);
+  const famArc = (leafCount / TOTAL_LEAVES) * 360;
+  const famStart = cursor, famEnd = cursor + famArc;
+  const subs = [];
+  let subCursor = famStart;
+  for (const sub of fam.subs) {
+    const subArc = (sub.leaves.length / leafCount) * famArc;
+    const subStart = subCursor, subEnd = subCursor + subArc;
+    const leafArc = subArc / sub.leaves.length;
+    const leaves = sub.leaves.map((lf, i) => ({
+      name: lf.name, src: lf.src,
+      start: subStart + i * leafArc,
+      end:   subStart + (i + 1) * leafArc
+    }));
+    subs.push({ name: sub.name, start: subStart, end: subEnd, leaves });
+    subCursor = subEnd;
+  }
+  layout.push({ name: fam.name, start: famStart, end: famEnd, subs, leafCount });
+  cursor = famEnd;
+}
+
+//============================================================
+// RENDER
+//============================================================
+const SVG = document.getElementById('wheel');
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent = SVG) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent.appendChild(e);
+  return e;
+}
+const defs = el('defs');
+let pathCounter = 0;
+function defArc(r, a1, a2, dir = 1) {
+  const id = `arc-${pathCounter++}`;
+  el('path', { id, d: arcPath(r, a1, a2, dir), fill: 'none' }, defs);
+  return id;
+}
+
+el('circle', { cx: CX, cy: CY, r: R_L3_OUT + 8, fill: '#FAF6EC' });
+el('circle', { cx: CX, cy: CY, r: R_L3_OUT + 6, fill: 'none', stroke: '#CC9900', 'stroke-width': 1.2 });
+el('circle', { cx: CX, cy: CY, r: R_L3_OUT + 14, fill: 'none', stroke: '#CC9900', 'stroke-width': 0.6, opacity: 0.5 });
+
+for (const fam of layout) {
+  const pal = PALETTE[fam.name];
+  const g = el('g', { 'data-family': fam.name });
+  el('path', {
+    class: 'wedge l1', 'data-family': fam.name,
+    d: annularSector(R_INNER_HOLE, R_L1_OUT, fam.start, fam.end),
+    fill: pal.l1, stroke: '#FAF6EC', 'stroke-width': 1.5, 'stroke-linejoin': 'round'
+  }, g);
+  for (const sub of fam.subs) {
+    el('path', {
+      class: 'wedge l2', 'data-family': fam.name, 'data-l2': sub.name,
+      d: annularSector(R_L1_OUT, R_L2_OUT, sub.start, sub.end),
+      fill: pal.l2, stroke: '#FAF6EC', 'stroke-width': 1.2, 'stroke-linejoin': 'round'
+    }, g);
+    for (const leaf of sub.leaves) {
+      el('path', {
+        class: 'wedge l3', 'data-family': fam.name, 'data-l2': sub.name, 'data-l3': leaf.name,
+        d: annularSector(R_L2_OUT, R_L3_OUT, leaf.start, leaf.end),
+        fill: pal.l3, stroke: '#FAF6EC', 'stroke-width': 0.8, 'stroke-linejoin': 'round'
+      }, g);
+    }
+  }
+}
+
+// Source band — one segment per leaf, merged visually where neighbours share a source
+const bandG = el('g', { class: 'src-band-group' });
+for (const fam of layout) for (const sub of fam.subs) for (const leaf of sub.leaves) {
+  const p = el('path', {
+    class: 'src-band', 'data-src': leaf.src,
+    d: annularSector(R_L2_OUT, R_L2_OUT + BAND, leaf.start, leaf.end),
+    fill: SOURCE_COLOR[leaf.src]
+  }, bandG);
+  el('title', {}, p).textContent = `${leaf.name} — source: ${leaf.src}`;
+}
+
+el('circle', { cx: CX, cy: CY, r: R_L1_OUT, fill: 'none', stroke: '#CC9900', 'stroke-width': 0.7, opacity: 0.55 });
+el('circle', { cx: CX, cy: CY, r: R_L2_OUT, fill: 'none', stroke: '#CC9900', 'stroke-width': 0.7, opacity: 0.55 });
+el('circle', { cx: CX, cy: CY, r: R_L3_OUT, fill: 'none', stroke: '#CC9900', 'stroke-width': 0.9 });
+
+//============================================================
+// LABELS
+//============================================================
+function arcLenAt(r, a1, a2) { return Math.abs(a2 - a1) * Math.PI / 180 * r; }
+function radialText(cls, family, text, mid, rPad, attrs = {}) {
+  const flip = mid > 180 && mid < 360;
+  const rotDeg = flip ? clockToRotateDeg(mid) + 180 : clockToRotateDeg(mid);
+  const t = el('text', Object.assign({
+    class: cls, 'data-family': family,
+    transform: `rotate(${rotDeg.toFixed(2)} ${CX} ${CY})`,
+    'text-anchor': flip ? 'end' : 'start',
+    'dominant-baseline': 'middle',
+    x: flip ? (CX - rPad) : (CX + rPad), y: CY
+  }, attrs));
+  t.textContent = text;
+  return t;
+}
+
+// L1 — curved along the ring where the family is wide enough, radial where it is narrow.
+const R_L1_TEXT = (R_INNER_HOLE + R_L1_OUT) / 2;
+for (const fam of layout) {
+  const mid = (fam.start + fam.end) / 2;
+  const txt = fam.name.toUpperCase();
+  const maxArc = arcLenAt(R_L1_TEXT, fam.start, fam.end) * 0.82;
+  const naturalEst = txt.length * 22;
+  if (naturalEst <= maxArc * 1.12) {
+    const lower = mid > 90 && mid < 270;
+    const id = defArc(R_L1_TEXT, fam.start, fam.end, lower ? -1 : 1);
+    const t = el('text', { class: 'l1-text', 'data-family': fam.name });
+    const tp = document.createElementNS(NS, 'textPath');
+    tp.setAttribute('href', `#${id}`);
+    tp.setAttribute('startOffset', '50%');
+    tp.setAttribute('text-anchor', 'middle');
+    tp.setAttribute('dominant-baseline', 'middle');
+    if (naturalEst > maxArc) { tp.setAttribute('textLength', maxArc.toFixed(1)); tp.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    tp.textContent = txt;
+    t.appendChild(tp);
+  } else {
+    const est = txt.length * 17.5;
+    const attrs = { 'font-size': 23 };
+    if (est > 196) { attrs.textLength = 196; attrs.lengthAdjust = 'spacingAndGlyphs'; }
+    radialText('l1-text l1-radial', fam.name, txt, mid, R_INNER_HOLE + 12, attrs);
+  }
+}
+
+// L2 — radial
+for (const fam of layout) for (const sub of fam.subs) {
+  radialText('l2-text', fam.name, sub.name.toUpperCase(), (sub.start + sub.end) / 2, R_L1_OUT + 14, { 'data-l2': sub.name });
+}
+
+// L3 — radial, just outside the source band
+for (const fam of layout) for (const sub of fam.subs) for (const leaf of sub.leaves) {
+  radialText('l3-text', fam.name, leaf.name, (leaf.start + leaf.end) / 2, R_L2_OUT + BAND + 9, { 'data-l2': sub.name, 'data-l3': leaf.name });
+}
+
+//============================================================
+// CENTER MEDALLION
+//============================================================
+el('circle', { cx: CX, cy: CY, r: R_INNER_HOLE, fill: '#F4ECDA' });
+el('circle', { cx: CX, cy: CY, r: R_INNER_HOLE - 4, fill: 'none', stroke: '#CC9900', 'stroke-width': 1.2 });
+el('circle', { cx: CX, cy: CY, r: R_INNER_HOLE - 14, fill: 'none', stroke: '#996633', 'stroke-width': 0.5, opacity: 0.5 });
+el('circle', { cx: CX, cy: CY, r: 4, fill: '#CC9900' });
+
+//============================================================
+// LEGEND (wheel page only)
+//============================================================
+const legendEl = document.getElementById('legend');
+if (legendEl) {
+  for (const fam of layout) {
+    const pal = PALETTE[fam.name];
+    const row = document.createElement('div');
+    row.className = 'legend-row';
+    row.innerHTML = `
+      <span class="swatch" style="background:${pal.l1}"></span>
+      <span class="swatch" style="background:${pal.l2}"></span>
+      <span class="swatch" style="background:${pal.l3}"></span>
+      &nbsp;<b>${fam.name}</b>&nbsp;<span class="count">${fam.leafCount}</span>`;
+    legendEl.appendChild(row);
+  }
+}
+const sourceEl = document.getElementById('source-key');
+if (sourceEl) {
+  const counts = {};
+  for (const r of RAW) counts[r.src] = (counts[r.src] || 0) + 1;
+  sourceEl.innerHTML = '<p class="source-key-title">Source band &mdash; where each flavor comes from</p>' +
+    SOURCES.map(s => `<div class="source-row"><span class="source-chip" style="background:${s.color}"></span><b>${s.key}</b><span class="count">${counts[s.key] || 0}</span><span class="source-note">${s.note}</span></div>`).join('');
+}
+
+//============================================================
+// TASTING-NOTE HIGHLIGHTS
+// Keys are leaf names (L3) or, when a note only names a group, group names (L2).
+//============================================================
+const TASTING = {};
+const PHASE_COLOR = { N: '#5C3A1E', P: '#B85A2B', F: '#1A1410' };
+
+function addPips(r, mid, phases, square) {
+  const spread = 18, size = 8;
+  const offsets = phases.length === 1 ? [0] : phases.length === 2 ? [-spread/2, spread/2] : [-spread, 0, spread];
+  phases.forEach((p, idx) => {
+    const ang = mid + (offsets[idx] / r) * 180 / Math.PI;
+    const [px, py] = polar(r, ang);
+    if (square) {
+      el('rect', { x: (px - size).toFixed(2), y: (py - size).toFixed(2), width: size * 2, height: size * 2, rx: 3,
+        fill: PHASE_COLOR[p], stroke: '#FAF6EC', 'stroke-width': 1.5, class: 'phase-pip group-pip is-tagged' });
+    } else {
+      el('circle', { cx: px.toFixed(2), cy: py.toFixed(2), r: size,
+        fill: PHASE_COLOR[p], stroke: '#FAF6EC', 'stroke-width': 1.5, class: 'phase-pip is-tagged' });
+    }
+    el('text', { x: px.toFixed(2), y: py.toFixed(2), 'text-anchor': 'middle', 'dominant-baseline': 'central',
+      'font-family': 'Cinzel, serif', 'font-weight': 700, 'font-size': 11, fill: '#FAF6EC',
+      class: 'phase-pip-label is-tagged', 'pointer-events': 'none' }).textContent = p;
+  });
+}
+const q  = (sel) => [...SVG.querySelectorAll(sel)];
+const qa = (name) => name.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
+// tagWheel(T): light up the wheel for a TASTING-shaped object. Called below for this page's own
+// TASTING; pages that build TASTING later (e.g. a taster's personal map) can call it themselves.
+let hoverOn = false;
+function tagWheel(TASTING) {
+  if (!TASTING || !Object.keys(TASTING).length) return;
+  hoverOn = false;
+  SVG.classList.remove('has-hover');
+  SVG.querySelectorAll('.is-hot').forEach(n => n.classList.remove('is-hot'));
+  SVG.classList.add('has-tasting');
+  for (const fam of layout) {
+    let famTagged = false;
+    for (const sub of fam.subs) {
+      const subPh = TASTING[sub.name];
+      const leafTagged = sub.leaves.some(l => TASTING[l.name]);
+      if (!subPh && !leafTagged) continue;
+      famTagged = true;
+      q(`.wedge.l2[data-l2="${qa(sub.name)}"], .l2-text[data-l2="${qa(sub.name)}"]`).forEach(n => n.classList.add('is-tagged'));
+      if (subPh) {
+        q(`.wedge.l2[data-l2="${qa(sub.name)}"]`).forEach(w => { w.setAttribute('stroke', '#1A1410'); w.setAttribute('stroke-width', '1.6'); });
+        q(`.wedge.l3[data-l2="${qa(sub.name)}"], .l3-text[data-l2="${qa(sub.name)}"]`).forEach(n => n.classList.add('is-group'));
+        addPips(R_L2_OUT - 16, (sub.start + sub.end) / 2, subPh, true);
+      }
+      for (const leaf of sub.leaves) {
+        const phases = TASTING[leaf.name];
+        if (!phases) continue;
+        q(`.wedge.l3[data-l3="${qa(leaf.name)}"], .l3-text[data-l3="${qa(leaf.name)}"]`).forEach(n => n.classList.add('is-tagged'));
+        q(`.wedge.l3[data-l3="${qa(leaf.name)}"]`).forEach(w => { w.setAttribute('stroke', '#1A1410'); w.setAttribute('stroke-width', '1.6'); });
+        addPips(R_L3_OUT + 16, (leaf.start + leaf.end) / 2, phases, false);
+      }
+    }
+    if (famTagged) q(`.wedge.l1[data-family="${qa(fam.name)}"], .l1-text[data-family="${qa(fam.name)}"]`).forEach(n => n.classList.add('is-tagged'));
+  }
+}
+
+//============================================================
+// INTERACTIVE LAYER — pick Nose / Palate / Finish, then click flavors.
+// The text in each box is the single source of truth; chips and wheel marks are derived from it
+// by tracing words to leaves (or to a group when only a group is named).
+//============================================================
+const VERSION = 'rev-2026-11-27';
+const PHASES = [
+  { key: 'nose',   code: 'N', label: 'Nose',   field: 'fNose',   hint: 'Aromas before you sip.' },
+  { key: 'palate', code: 'P', label: 'Palate', field: 'fPalate', hint: 'Flavors while it is in your mouth.' },
+  { key: 'finish', code: 'F', label: 'Finish', field: 'fFinish', hint: 'What lingers after you swallow.' }
+];
+const EMBED = /[?&]embed=1\b|#embed\b/.test(location.search + location.hash);
+if (EMBED) document.documentElement.classList.add('embed');
+
+// ---- lookups ------------------------------------------------
+const LEAF = new Map(), GROUP = new Map();
+for (const fam of layout) for (const sub of fam.subs) {
+  GROUP.set(sub.name, { name: sub.name, family: fam.name, start: sub.start, end: sub.end, leaves: sub.leaves.map(l => l.name) });
+  for (const lf of sub.leaves) LEAF.set(lf.name, { name: lf.name, family: fam.name, group: sub.name, src: lf.src, start: lf.start, end: lf.end });
+}
+const EL = { leaf: new Map(), group: new Map() };
+for (const n of GROUP.keys()) EL.group.set(n, q(`.wedge.l2[data-l2="${qa(n)}"], .l2-text[data-l2="${qa(n)}"]`));
+for (const n of LEAF.keys())  EL.leaf.set(n,  q(`.wedge.l3[data-l3="${qa(n)}"], .l3-text[data-l3="${qa(n)}"]`));
+
+// What gets typed into the box when a whole group is clicked, and what traces back to that group.
+const APPEND = {
+  Flower:'flowers', Perfumed:'perfumed notes', Stone:'stone fruit', Orchard:'orchard fruit', Berry:'berries', Citrus:'citrus',
+  Tropical:'tropical fruit', Dried:'dried fruit', Grain:'grain notes', Baked:'baked goods', Mash:'mash notes', Green:'green notes',
+  Ground:'earthy notes', Oak:'oak', Lactone:'lactone notes', Aromatic:'aromatic wood', Smoke:'smoke notes', Baking:'baking spices',
+  Pungent:'pungent spice', Cooling:'cooling notes', Rich:'rich notes', Syrupy:'syrupy sweetness', Candy:'candy', Dairy:'dairy',
+  Soda:'soda', Finishing:'cask finish', Nuts:'nuts', Meaty:'meaty notes', Texture:'mouthfeel', Taste:'basic taste', Heat:'heat',
+  Sulfury:'sulfury notes', Chemical:'chemical notes'
+};
+
+// Prose to wheel. Phrases separated by ';', flavors by '+'. A leading '~' marks a raw regex.
+// Follows the Tasting Map Agent synonym table; anything not listed falls back to the leaf and group names.
+const SYN = [
+  ['wild flower;honeysuckle;orange blossom;peach blossom','Blossom'],
+  ['lavender;jasmine;lilac;potpourri;cologne;perfumed;scented','Perfume'],
+  ['floral;flower;petals','Flower'],
+  ['tangerine;mandarin;clementine;orange peel;orange zest','Orange'],
+  ['lime;yuzu;lemon zest;lemon peel','Lemon'],
+  ['raspberry;strawberry;cranberry;red fruit','Red Berry'],
+  ['blackberry;black raspberry;blueberry;black currant;cassis;dark fruit','Dark Berry'],
+  ['maraschino;black cherry','Cherry'],
+  ['nectarine','Peach'],
+  ['applesauce;apple pie;cider','Apple'],
+  ['sultana;golden raisin','Raisin'],
+  ['dried plum','Prune'],
+  ['bubblegum;juicy fruit','Bubble Gum'],
+  ['sweet corn;grits;masa;cornmeal;corn husk','Corn'],
+  ['malted barley;barley;malty;malted','Malt'],
+  ['rye bread;brown bread;cornbread;corn bread;toast;sourdough;baguette;pretzel;soft pretzel;bready','Bread'],
+  ['biscuit;graham cracker;graham;shortbread;sugar cookie;cookie;cracker','Biscuit/Graham'],
+  ['croissant;danish;doughnut;donut;pie crust','Pastry'],
+  ['yeasty;dough','Yeast'],
+  ['green bean;bean water;edamame;pinto;pinto beans;black beans','Green Bean'],
+  ['straw','Hay'],
+  ['grassy;cut grass','Grass'],
+  ['herbs;herb;tarragon;basil;thyme;sage;rosemary','Herbal'],
+  ['clay;wet stone;slate;flint;chalk;limestone;minerality','Mineral'],
+  ['funky;barley funk;texas funk','Funk'],
+  ['earthy;earth;soil','Ground'],
+  ['sawdust;pencil shavings;raw oak;fresh oak;young oak;green oak','Green Oak'],
+  ['toasted barrel;toasty oak','Toasted Oak'],
+  ['charred;charcoal;barrel char;charred barrel;char','Charred Oak'],
+  ['structured oak','Toasted Oak+Astringent'],
+  ['tannic oak;dry oak','Astringent+Oak'],
+  ['cigar box','Cedar'],
+  ['dill pickle;pickle;pickles','Dill'],
+  ['pine;resin;pine needles;pine resin','Pine/Resin'],
+  ['smoke;smoky;smokey;campfire;bonfire;wood fire','Wood Smoke'],
+  ['peat;peated;peaty','Peat Smoke'],
+  ['iodine;antiseptic;band-aid;band aid;cough lozenge;carbolic','Medicinal'],
+  ['red hots;cinnamon red hots;cinnamon candy;cassia','Cinnamon'],
+  ['ginger snap;gingerbread','Ginger'],
+  ['baking spice','Baking'],
+  ['chili;chile;cayenne;jalapeno;capsaicin;red pepper','Hot Pepper'],
+  ['pepper;peppercorn;white pepper;cracked pepper','Black Pepper'],
+  ['dr pepper;dr. pepper;doctor pepper;coke;pepsi','Cola'],
+  ['menthol;eucalyptus;halls;hall\'s;spearmint;peppermint','Mint'],
+  ['anise;licorice;liquorice;fennel;star anise','Anise/Licorice'],
+  ['saddle;suede','Leather'],
+  ['cigar;pipe tobacco;cigarette','Tobacco'],
+  ['espresso;coffee beans;cold brew','Coffee'],
+  ['black tea;earl grey;green tea;chamomile','Tea'],
+  ['vanilla bean;vanilla extract','Vanilla'],
+  ['caramel sauce;salted caramel;dulce de leche','Caramel'],
+  ['demerara;turbinado;piloncillo;muscovado','Brown Sugar'],
+  ['treacle;sorghum','Molasses'],
+  ['maple;pancake syrup','Maple Syrup'],
+  ['sticky toffee;english toffee;taffy','Toffee'],
+  ['burnt caramel;caramelized sugar;creme brulee;brulee','Burnt Sugar'],
+  ['honeycomb','Honey'],
+  ['smores;s\'mores;fluff','Marshmallow'],
+  ['frosting;buttercream;glaze;powdered sugar;confectioner\'s sugar;confectioners sugar','Icing'],
+  ['mocha;pain au chocolat;fudge;dark chocolate;milk chocolate','Chocolate'],
+  ['cacao;cocoa powder;cocoa nibs;cacao nibs','Cocoa'],
+  ['buttered;buttery;brown butter;popcorn','Butter'],
+  ['clotted cream;whipped cream;vanilla cream;cream pie;ice cream;creamer;pudding;banana pudding;flan','Cream/Custard'],
+  ['custard','Cream/Custard'],
+  ['root beer;sarsaparilla','Cream Soda'],
+  ['simple syrup;table sugar','Syrupy'],
+  ['grape;grapes;merlot;cabernet;pinot;zinfandel','Red Wine'],
+  ['sherry;port;px;pedro ximenez;oloroso;madeira;marsala','Fortified Wine'],
+  ['cognac;armagnac','Brandy'],
+  ['nutty;nut','Nuts'],
+  ['spanish peanuts;peanut butter','Peanut'],
+  ['marzipan;amaretto','Almond'],
+  ['roasted meat;roast beef;pot roast','Roast Meat'],
+  ['bbq;barbecue;bacon;jerky;brisket;pulled pork','Smoked Meat'],
+  ['silky;velvety;round mouthfeel','Creamy'],
+  ['viscous;coating;mouth coating;mouth-coating;slick','Oily'],
+  ['candle wax;beeswax','Waxy'],
+  ['watery;waterlogged;watered down','Thin'],
+  ['tannic;tannin;drying;astringency','Astringent'],
+  ['vinegar;citric;acidic;acidity;~sour(?!\\s+mash)','Tart'],
+  ['bitterness;aperol;campari;amaro;bitters','Bitter'],
+  ['brine;briny;salt;saline;sea spray;salinity;sea salt','Salty'],
+  ['alcohol burn;alcohol heat;prickle;prickly','Ethanol'],
+  ['warmth;hug;kentucky hug;oregon hug','Warming'],
+  ['sulphur;struck match;match head;rotten egg;burnt match','Sulfur'],
+  ['rubber cement;burnt rubber;latex;eraser;tire','Rubber'],
+  ['acetone;nail polish;nail polish remover;paint thinner;glue;varnish;lacquer;rubbing alcohol','Solvent'],
+  ['metal;copper;penny;tin foil','Metallic'],
+  ['soap;lye;detergent','Soapy']
+];
+
+const DICT = (() => {
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  const entries = [];
+  const add = (phrase, names) => {
+    names = names.filter(n => LEAF.has(n) || GROUP.has(n));
+    if (!names.length) return;
+    let src, len;
+    if (phrase[0] === '~') { src = phrase.slice(1); len = 5; }
+    else {
+      const w = phrase.toLowerCase().split(' ').map(esc).join('\\s+');
+      src = /y$/.test(phrase) ? w.slice(0, -1) + '(?:y|ies)' : w + '(?:s|es)?';
+      len = phrase.length;
+    }
+    entries.push({ re: new RegExp('\\b' + src + '\\b', 'gi'), names, len });
+  };
+  for (const [ph, nm] of SYN) for (const p of ph.split(';')) add(p, nm.split('+'));
+  for (const n of LEAF.keys()) if (!n.includes('/')) add(n.toLowerCase(), [n]);
+  for (const [g, p] of Object.entries(APPEND)) add(p, [g]);
+  return entries.sort((a, b) => b.len - a.len);
+})();
+
+// trace(text): longest phrase first, each word used once. Returns Map name -> {count, spans}.
+function trace(text) {
+  const src = String(text || '');
+  const w0 = src.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’]/g, "'").toLowerCase();
+  let w = w0;
+  const hits = [];
+  for (const d of DICT) {
+    d.re.lastIndex = 0;
+    w = w.replace(d.re, (...a) => {
+      const off = a[a.length - 2];
+      hits.push({ i: off, e: off + a[0].length, names: d.names });
+      return ' '.repeat(a[0].length);
+    });
+  }
+  hits.sort((x, y) => x.i - y.i);
+  const found = new Map();
+  for (const h of hits) for (const n of h.names) {
+    const o = found.get(n) || { count: 0, spans: [] };
+    o.count++; o.spans.push([h.i, h.e]); found.set(n, o);
+  }
+  return { found, aligned: w0.length === src.length };
+}
+function tagObj(name) {
+  const lf = LEAF.get(name);
+  if (lf) return { name, level: 'leaf', family: lf.family, group: lf.group };
+  const g = GROUP.get(name);
+  return { name, level: 'group', family: g.family, group: name };
+}
+function traceText(text) { return derive(trace(text).found, {}).map(tagObj); }
+
+// Drop a group when one of its own leaves is named, and honour chips the taster has removed.
+function derive(found, hidden) {
+  for (const n of Object.keys(hidden)) if (!found.has(n) || found.get(n).count > hidden[n]) delete hidden[n];
+  const names = [...found.keys()].filter(n => !(n in hidden));
+  const leafGroups = new Set(names.filter(n => LEAF.has(n)).map(n => LEAF.get(n).group));
+  return names.filter(n => !(GROUP.has(n) && leafGroups.has(n)));
+}
+
+// ---- state --------------------------------------------------
+const state = { active: 'nose' };
+for (const p of PHASES) state[p.key] = { notes: '', hidden: {}, tags: [] };
+const familyColor = f => PALETTE[f].l1;
+
+function stripSpans(text, spans) {
+  let t = text;
+  [...spans].sort((a, b) => b[0] - a[0]).forEach(([a, b]) => {
+    const m = /(\s*,\s*)$/.exec(t.slice(0, a)), n = /^(\s*,\s*)/.exec(t.slice(b));
+    if (m && n) t = t.slice(0, a - m[1].length) + ', ' + t.slice(b + n[1].length);
+    else if (m) t = t.slice(0, a - m[1].length) + t.slice(b);
+    else if (n) t = t.slice(0, a) + t.slice(b + n[1].length);
+    else t = t.slice(0, a) + t.slice(b);
+  });
+  return t.replace(/ {2,}/g, ' ').replace(/^\s*[,;]\s*/, '').trim();
+}
+function wordFor(name) { return GROUP.has(name) ? APPEND[name] : name; }
+
+function addFlavor(ph, name) {
+  const s = state[ph];
+  delete s.hidden[name];
+  if (LEAF.has(name)) {
+    const g = LEAF.get(name).group;
+    const gt = trace(s.notes);
+    if (gt.aligned && gt.found.has(g)) setNotes(ph, stripSpans(s.notes, gt.found.get(g).spans));
+  }
+  if (trace(s.notes).found.has(name)) return render();
+  const w = wordFor(name), cur = s.notes;
+  setNotes(ph, !cur.trim() ? w : /[,;.]\s*$/.test(cur) ? cur.replace(/\s*$/, ' ') + w : /\s$/.test(cur) ? cur + w : cur + ', ' + w);
+  render();
+}
+function removeFlavor(ph, name) {
+  const s = state[ph];
+  const t = trace(s.notes);
+  if (t.aligned && t.found.has(name)) setNotes(ph, stripSpans(s.notes, t.found.get(name).spans));
+  const again = trace(s.notes).found.get(name);
+  if (again) s.hidden[name] = again.count;
+  render();
+}
+function setNotes(ph, text) {
+  state[ph].notes = text;
+  document.getElementById(PHASES.find(p => p.key === ph).field).value = text;
+}
+
+// ---- panel --------------------------------------------------
+const domainsEl = document.getElementById('domains');
+const hintEl = document.getElementById('hint');
+const cards = {};
+for (const p of PHASES) {
+  const card = document.createElement('section');
+  card.className = 'domain';
+  card.dataset.phase = p.key;
+  card.innerHTML =
+    `<button type="button" class="domain-head" role="radio" aria-checked="false" id="pick-${p.key}">
+       <span class="note-marker ${p.key}">${p.code}</span><span class="note-title">${p.label}</span>
+       <span class="domain-count" aria-hidden="true">0</span><span class="domain-state">Adding here</span></button>
+     <textarea id="${p.field}" rows="3" aria-label="${p.label} notes" placeholder="Type notes, or click flavors on the wheel"></textarea>
+     <ul class="chips" aria-label="${p.label} flavors"></ul>
+     <div class="domain-foot"><button type="button" class="btn quiet">Clear ${p.label.toLowerCase()}</button></div>`;
+  domainsEl.appendChild(card);
+  cards[p.key] = card;
+  card.querySelector('.domain-head').addEventListener('click', () => setActive(p.key));
+  card.addEventListener('focusin', () => { if (state.active !== p.key) setActive(p.key); });
+  card.querySelector('textarea').addEventListener('input', e => { state[p.key].notes = e.target.value; render(); });
+  card.querySelector('.domain-foot .btn').addEventListener('click', () => { state[p.key].hidden = {}; setNotes(p.key, ''); render(); });
+}
+
+function setActive(key) {
+  if (!cards[key]) return;
+  state.active = key;
+  for (const p of PHASES) {
+    const on = p.key === key;
+    cards[p.key].classList.toggle('active', on);
+    cards[p.key].querySelector('.domain-head').setAttribute('aria-checked', on);
+  }
+  say(null);
+  centerDefault();
+}
+function say(msg) {
+  const p = PHASES.find(x => x.key === state.active);
+  hintEl.textContent = msg || `Adding to ${p.label}. ${p.hint} Click a flavor on the wheel, or click a group name to add the whole group.`;
+}
+
+function renderChips() {
+  for (const p of PHASES) {
+    const s = state[p.key], card = cards[p.key], ul = card.querySelector('.chips');
+    ul.textContent = '';
+    for (const t of s.tags) {
+      const li = document.createElement('li');
+      li.className = 'chip' + (t.level === 'group' ? ' group' : '');
+      li.style.setProperty('--c', familyColor(t.family));
+      li.innerHTML = '<span class="dot"></span><span></span>' + (t.level === 'group' ? '<em>group</em>' : '') + '<button type="button"></button>';
+      li.children[1].textContent = t.name;
+      const b = li.querySelector('button');
+      b.textContent = '×';
+      b.setAttribute('aria-label', `Remove ${t.name} from ${p.label}`);
+      b.addEventListener('click', () => removeFlavor(p.key, t.name));
+      ul.appendChild(li);
+    }
+    card.querySelector('.domain-count').textContent = s.tags.length;
+  }
+}
+
+// ---- wheel marks --------------------------------------------
+const selLayer = el('g', { id: 'selLayer', 'pointer-events': 'none' });
+const hoverLayer = el('g', { id: 'hoverLayer', 'pointer-events': 'none' });
+function paintWheel() {
+  SVG.querySelectorAll('.phase-pip,.phase-pip-label').forEach(n => n.remove());
+  selLayer.textContent = '';
+  for (const m of [EL.leaf, EL.group]) for (const els of m.values()) els.forEach(n => n.classList.remove('sel'));
+  const by = new Map();
+  for (const p of PHASES) for (const t of state[p.key].tags) { if (!by.has(t.name)) by.set(t.name, []); by.get(t.name).push(p.code); }
+  for (const [name, codes] of by) {
+    const lf = LEAF.get(name), g = GROUP.get(name);
+    const stroke = PHASE_COLOR[codes[0]];
+    if (lf) {
+      EL.leaf.get(name).forEach(n => n.classList.add('sel'));
+      el('path', { class: 'ring', d: annularSector(R_L2_OUT, R_L3_OUT, lf.start, lf.end), stroke }, selLayer);
+      addPips(R_L3_OUT + 16, (lf.start + lf.end) / 2, codes, false);
+    } else {
+      EL.group.get(name).forEach(n => n.classList.add('sel'));
+      el('path', { class: 'ring', d: annularSector(R_L1_OUT, R_L2_OUT, g.start, g.end), stroke }, selLayer);
+      addPips(R_L2_OUT - 16, (g.start + g.end) / 2, codes, true);
+    }
+  }
+  SVG.appendChild(selLayer);
+  SVG.appendChild(hoverLayer);
+}
+
+// ---- center medallion readout -------------------------------
+function ctr(cls, y) { return el('text', { class: cls, x: CX, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'pointer-events': 'none' }); }
+const c1 = ctr('center-line-1', CY - 36), c2 = ctr('center-line-2', CY + 4), c3 = ctr('center-line-3', CY + 40);
+function setCenter(a, b, c, color) {
+  c1.textContent = a; c2.textContent = b; c3.textContent = c;
+  c1.style.fontSize = a.length > 16 ? '11px' : '14px';
+  c2.style.fontSize = b.length > 12 ? '19px' : b.length > 8 ? '24px' : '30px';
+  c2.style.fill = color || '';
+}
+function centerDefault() {
+  const p = PHASES.find(x => x.key === state.active);
+  setCenter('Now adding to', p.label, 'click a flavor', PHASE_COLOR[p.code]);
+}
+let hoverKey = null;
+function keyOf(t) {
+  const n = t && t.closest && t.closest('[data-l2]');
+  if (!n) return null;
+  const l3 = n.getAttribute('data-l3');
+  return l3 ? { kind: 'leaf', name: l3 } : { kind: 'group', name: n.getAttribute('data-l2') };
+}
+function showHover(k) {
+  hoverLayer.textContent = '';
+  if (!k) return centerDefault();
+  if (k.kind === 'leaf') {
+    const lf = LEAF.get(k.name), g = GROUP.get(lf.group);
+    el('path', { class: 'hv soft', d: annularSector(R_L1_OUT, R_L2_OUT, g.start, g.end) }, hoverLayer);
+    el('path', { class: 'hv strong', d: annularSector(R_L2_OUT, R_L3_OUT, lf.start, lf.end) }, hoverLayer);
+    setCenter(`${lf.family} · ${lf.group}`.toUpperCase(), lf.name, 'source: ' + lf.src.toLowerCase());
+  } else {
+    const g = GROUP.get(k.name);
+    for (const n of g.leaves) { const lf = LEAF.get(n); el('path', { class: 'hv soft', d: annularSector(R_L2_OUT, R_L3_OUT, lf.start, lf.end) }, hoverLayer); }
+    el('path', { class: 'hv strong', d: annularSector(R_L1_OUT, R_L2_OUT, g.start, g.end) }, hoverLayer);
+    setCenter(`${g.family} · group`.toUpperCase(), g.name, g.leaves.length + ' flavors');
+  }
+}
+SVG.addEventListener('mouseover', e => { hoverKey = keyOf(e.target); showHover(hoverKey); });
+SVG.addEventListener('mouseleave', () => { hoverKey = null; showHover(null); });
+SVG.addEventListener('click', e => { const k = keyOf(e.target); if (!k) return; showHover(k); toggle(k); });
+
+function toggle(k) {
+  const ph = state.active, p = PHASES.find(x => x.key === ph), s = state[ph];
+  if (s.tags.some(t => t.name === k.name)) { removeFlavor(ph, k.name); say(`Removed ${k.name} from ${p.label}.`); return; }
+  if (k.kind === 'group' && s.tags.some(t => t.level === 'leaf' && t.group === k.name)) {
+    say(`${p.label} already has ${k.name} flavors picked. Click those, or remove them to add the whole group.`); return;
+  }
+  addFlavor(ph, k.name);
+  say(`Added ${k.name} to ${p.label}.`);
+}
+
+// ---- render + events ----------------------------------------
+let lastSig = '';
+function getProfile() {
+  const o = { version: VERSION };
+  for (const p of PHASES) o[p.key] = { notes: state[p.key].notes, tags: state[p.key].tags.map(t => ({ name: t.name, level: t.level, family: t.family, group: t.group })) };
+  return o;
+}
+function getFields() { return { nose: state.nose.notes, palate: state.palate.notes, finish: state.finish.notes }; }
+const listeners = [];
+function render() {
+  for (const p of PHASES) { const s = state[p.key]; s.tags = derive(trace(s.notes).found, s.hidden).map(tagObj); }
+  renderChips();
+  paintWheel();
+  if (!hoverKey) centerDefault();
+  const prof = getProfile(), sig = JSON.stringify(prof);
+  if (sig === lastSig) return;
+  lastSig = sig;
+  if (!EMBED) { try { localStorage.setItem('buhloh-wheel-draft', JSON.stringify(getFields())); } catch (e) {} }
+  listeners.forEach(fn => { try { fn(prof); } catch (e) {} });
+  window.dispatchEvent(new CustomEvent('buhloh:change', { detail: prof }));
+  if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'buhloh-wheel:change', profile: prof }, '*'); } catch (e) {} }
+}
+function setProfile(p) {
+  if (!p || typeof p !== 'object') return;
+  for (const ph of PHASES) {
+    const src = p[ph.key];
+    if (!src) continue;
+    let notes = String(typeof src === 'string' ? src : (src.notes || '')).slice(0, 4000);
+    for (const t of (src.tags || [])) {
+      const name = t && t.name;
+      if ((LEAF.has(name) || GROUP.has(name)) && !trace(notes).found.has(name)) notes = notes.trim() ? notes + ', ' + wordFor(name) : wordFor(name);
+    }
+    state[ph.key].hidden = {};
+    setNotes(ph.key, notes);
+  }
+  render();
+}
+function clearAll() { for (const p of PHASES) { state[p.key].hidden = {}; setNotes(p.key, ''); } render(); }
+
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.type === 'buhloh-wheel:set') setProfile(d.profile);
+  else if (d.type === 'buhloh-wheel:active') setActive(d.phase);
+  else if (d.type === 'buhloh-wheel:clear') clearAll();
+});
+window.BuhlohWheel = {
+  version: VERSION,
+  getProfile, getFields, setProfile, clear: clearAll,
+  setActive: k => setActive(k),
+  traceText,
+  on: fn => { if (typeof fn === 'function') listeners.push(fn); }
+};
+
+document.getElementById('btnExample').addEventListener('click', () => {
+  setProfile({
+    nose: 'Vanilla, caramel, black cherry, nuts',
+    palate: 'Rye bread, cinnamon, toffee, bold toasted oak, a hint of banana cream pie',
+    finish: 'Black pepper, tannic oak, a gentle Kentucky hug'
+  });
+  say('Example loaded. Edit the text or click the wheel to change it.');
+});
+document.getElementById('btnCopy').addEventListener('click', () => {
+  const txt = PHASES.map(p => `${p.label}: ${state[p.key].notes.trim() || '—'}`).join('\n');
+  const done = () => say('Notes copied.');
+  const fail = () => say('Copy is not available here. Select the text in the boxes and copy it yourself.');
+  try { navigator.clipboard.writeText(txt).then(done, fail); } catch (e) { fail(); }
+});
+
+// ---- start --------------------------------------------------
+if (!EMBED) {
+  try {
+    const d = JSON.parse(localStorage.getItem('buhloh-wheel-draft') || 'null');
+    if (d) for (const p of PHASES) if (typeof d[p.key] === 'string') setNotes(p.key, d[p.key].slice(0, 4000));
+  } catch (e) {}
+}
+setActive('nose');
+render();
+if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'buhloh-wheel:ready', version: VERSION }, '*'); } catch (e) {} }
+
+</script>
+</body>
+</html>

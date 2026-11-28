@@ -791,674 +791,183 @@ if (Object.keys(TASTING).length) tagWheel(TASTING); else hoverOn = true;
 //============================================================
 // TASTER'S NOTES -> FLAVOR WHEEL LEAVES
 //============================================================
-// Words a taster might write, mapped to wheel leaves (rev. 11·27·2026). Every leaf name (and its
-// plural) already matches itself; these add synonyms and common phrasings.
-const SYNONYMS = {
- "Rose": [
-  "roses",
-  "rosewater"
- ],
- "Violet": [
-  "violets",
-  "parma violet",
-  "parma violets"
- ],
- "Wildflower": [
-  "wildflowers",
-  "floral",
-  "flowers",
-  "flowery",
-  "clover",
-  "lilac",
-  "carnation",
-  "geranium",
-  "lavender",
-  "heather"
- ],
- "Blossom": [
-  "blossoms",
-  "honeysuckle",
-  "orange blossom",
-  "peach blossom",
-  "cherry blossom",
-  "elderflower",
-  "jasmine"
- ],
- "Perfume": [
-  "perfumed",
-  "perfumy"
- ],
- "Cherry": [
-  "cherries",
-  "maraschino",
-  "cherry cordial"
- ],
- "Apricot": [
-  "apricots"
- ],
- "Plum": [
-  "plums"
- ],
- "Peach": [
-  "peaches",
-  "nectarine",
-  "nectarines"
- ],
- "Apple": [
-  "apples",
-  "cider",
-  "green apple",
-  "baked apple"
- ],
- "Pear": [
-  "pears",
-  "quince"
- ],
- "Red Berry": [
-  "red berries",
-  "raspberry",
-  "raspberries",
-  "strawberry",
-  "strawberries",
-  "cranberry",
-  "cranberries",
-  "red fruit",
-  "red fruits",
-  "red currant",
-  "red currants"
- ],
- "Dark Berry": [
-  "dark berries",
-  "blackberry",
-  "blackberries",
-  "blueberry",
-  "blueberries",
-  "black currant",
-  "blackcurrant",
-  "cassis",
-  "black raspberry",
-  "dark fruit",
-  "dark fruits",
-  "boysenberry"
- ],
- "Lemon": [
-  "lemons",
-  "lemon zest",
-  "lime",
-  "limes",
-  "lemongrass",
-  "meyer lemon"
- ],
- "Orange": [
-  "oranges",
-  "orange peel",
-  "orange zest",
-  "orange oil",
-  "marmalade",
-  "tangerine",
-  "clementine",
-  "mandarin"
- ],
- "Grapefruit": [
-  "grapefruits"
- ],
- "Banana": [
-  "bananas"
- ],
- "Pineapple": [
-  "pineapples"
- ],
- "Bubble Gum": [
-  "bubblegum",
-  "hubba bubba"
- ],
- "Raisin": [
-  "raisins",
-  "sultana",
-  "sultanas"
- ],
- "Prune": [
-  "prunes"
- ],
- "Fig": [
-  "figs"
- ],
- "Date": [
-  "dates"
- ],
- "Corn": [
-  "cornbread",
-  "kettle corn",
-  "popcorn",
-  "creamed corn",
-  "corn husk",
-  "masa"
- ],
- "Rye": [
-  "rye spice"
- ],
- "Wheat": [
-  "wheaty"
- ],
- "Malt": [
-  "malty",
-  "malted",
-  "barley",
-  "malted barley",
-  "malt extract"
- ],
- "Bread": [
-  "breads",
-  "bready",
-  "dough",
-  "doughy",
-  "rye bread",
-  "brown bread",
-  "sourdough",
-  "pumpernickel"
- ],
- "Biscuit/Graham": [
-  "biscuit",
-  "biscuits",
-  "biscuity",
-  "cracker",
-  "crackers",
-  "graham",
-  "graham cracker",
-  "cookie",
-  "cookies",
-  "shortbread",
-  "sugar cookie"
- ],
- "Pastry": [
-  "pastries",
-  "pie crust",
-  "croissant",
-  "cake",
-  "pie",
-  "baked goods",
-  "pop tart",
-  "pop-tart"
- ],
- "Yeast": [
-  "yeasty"
- ],
- "Green Bean": [
-  "green beans",
-  "pea",
-  "peas",
-  "bean water",
-  "edamame",
-  "pinto beans",
-  "black beans",
-  "refried beans"
- ],
- "Hay": [
-  "sweet hay"
- ],
- "Grass": [
-  "grassy",
-  "cut grass",
-  "grasses"
- ],
- "Herbal": [
-  "herb",
-  "herbs",
-  "herbaceous",
-  "sage",
-  "thyme",
-  "rosemary",
-  "basil",
-  "botanical",
-  "botanicals"
- ],
- "Mineral": [
-  "minerality",
-  "minerals",
-  "clay",
-  "wet stone",
-  "slate",
-  "flint",
-  "chalk"
- ],
- "Mushroom": [
-  "mushrooms",
-  "fungal",
-  "umami"
- ],
- "Funk": [
-  "funky",
-  "barnyard",
-  "musty",
-  "dusty",
-  "cellar"
- ],
- "Green Oak": [
-  "raw oak",
-  "fresh oak",
-  "new oak",
-  "green wood",
-  "fresh-cut wood",
-  "sawn wood",
-  "sawdust",
-  "pencil shavings"
- ],
- "Toasted Oak": [
-  "toasted barrel",
-  "toasty oak",
-  "structured oak"
- ],
- "Charred Oak": [
-  "char",
-  "charred",
-  "charcoal",
-  "charred barrel"
- ],
- "Coconut": [
-  "coconuts",
-  "toasted coconut",
-  "suntan lotion"
- ],
- "Dill": [
-  "dill pickle",
-  "pickle",
-  "pickles",
-  "pickled"
- ],
- "Cedar": [
-  "cedarwood",
-  "cigar box",
-  "sandalwood"
- ],
- "Pine/Resin": [
-  "pine",
-  "piney",
-  "pine needles",
-  "resin",
-  "resinous",
-  "sap",
-  "sappy"
- ],
- "Wood Smoke": [
-  "smoke",
-  "smoky",
-  "smokey",
-  "smoked",
-  "smokiness",
-  "campfire",
-  "camp fire",
-  "bonfire",
-  "fire"
- ],
- "Peat Smoke": [
-  "peat",
-  "peaty",
-  "peated"
- ],
- "Medicinal": [
-  "band-aid",
-  "bandaid",
-  "antiseptic",
-  "iodine",
-  "hospital",
-  "cough syrup"
- ],
- "Cinnamon": [
-  "red hots",
-  "cinnamon stick",
-  "cinnamon sticks",
-  "cassia"
- ],
- "Clove": [
-  "cloves"
- ],
- "Nutmeg": [
-  "mace"
- ],
- "Ginger": [
-  "gingerbread"
- ],
- "Black Pepper": [
-  "pepper",
-  "peppery",
-  "peppercorn",
-  "peppercorns",
-  "white pepper"
- ],
- "Hot Pepper": [
-  "chili",
-  "chilli",
-  "jalapeno",
-  "cayenne",
-  "hot sauce"
- ],
- "Mint": [
-  "minty",
-  "menthol",
-  "spearmint",
-  "peppermint",
-  "eucalyptus"
- ],
- "Anise/Licorice": [
-  "anise",
-  "aniseed",
-  "star anise",
-  "licorice",
-  "liquorice",
-  "fennel"
- ],
- "Leather": [
-  "leathery"
- ],
- "Tobacco": [
-  "pipe tobacco",
-  "cigar",
-  "cigars"
- ],
- "Coffee": [
-  "espresso",
-  "mocha",
-  "coffee bean",
-  "coffee beans"
- ],
- "Tea": [
-  "black tea",
-  "green tea",
-  "earl grey"
- ],
- "Vanilla": [
-  "vanillin",
-  "vanilla bean",
-  "vanilla extract"
- ],
- "Caramel": [
-  "caramels",
-  "salted caramel"
- ],
- "Brown Sugar": [
-  "demerara",
-  "turbinado",
-  "muscovado"
- ],
- "Molasses": [
-  "treacle"
- ],
- "Maple Syrup": [
-  "maple"
- ],
- "Toffee": [
-  "toffees"
- ],
- "Butterscotch": [],
- "Honey": [
-  "honeyed",
-  "honeycomb"
- ],
- "Marshmallow": [
-  "marshmallows",
-  "nougat"
- ],
- "Burnt Sugar": [
-  "caramelized sugar",
-  "caramelised sugar",
-  "burnt caramel",
-  "creme brulee",
-  "crème brûlée",
-  "brulee",
-  "brûlée",
-  "caramelized"
- ],
- "Icing": [
-  "frosting",
-  "confectioner's sugar",
-  "confectioners sugar",
-  "powdered sugar",
-  "buttercream",
-  "glaze",
-  "glazed"
- ],
- "Chocolate": [
-  "dark chocolate",
-  "milk chocolate",
-  "fudge"
- ],
- "Cocoa": [
-  "cacao",
-  "cocoa powder",
-  "cocoa nibs"
- ],
- "Butter": [
-  "buttery",
-  "buttered"
- ],
- "Cream/Custard": [
-  "custard",
-  "cream",
-  "whipped cream",
-  "clotted cream",
-  "creme",
-  "ice cream",
-  "pudding",
-  "creamer"
- ],
- "Cream Soda": [],
- "Cola": [
-  "root beer",
-  "dr pepper",
-  "dr. pepper",
-  "sarsaparilla"
- ],
- "Red Wine": [
-  "wine",
-  "winey",
-  "pinot",
-  "pinot noir",
-  "cabernet",
-  "merlot",
-  "grape",
-  "grapes"
- ],
- "Fortified Wine": [
-  "sherry",
-  "oloroso",
-  "pedro ximenez",
-  "px",
-  "port",
-  "ruby port",
-  "tawny port",
-  "madeira",
-  "marsala"
- ],
- "Brandy": [
-  "cognac",
-  "armagnac"
- ],
- "Rum": [
-  "rummy"
- ],
- "Almond": [
-  "almonds",
-  "marzipan",
-  "amaretto"
- ],
- "Peanut": [
-  "peanuts",
-  "peanut butter"
- ],
- "Hazelnut": [
-  "hazelnuts",
-  "nutella"
- ],
- "Pecan": [
-  "pecans",
-  "butter pecan",
-  "pecan pie",
-  "praline"
- ],
- "Walnut": [
-  "walnuts"
- ],
- "Roast Meat": [
-  "meaty",
-  "roasted meat",
-  "roast beef",
-  "beef"
- ],
- "Smoked Meat": [
-  "bacon",
-  "bbq",
-  "barbecue",
-  "smokehouse"
- ],
- "Thin": [
-  "watery",
-  "waterlogged",
-  "light-bodied"
- ],
- "Creamy": [
-  "silky",
-  "velvety"
- ],
- "Oily": [
-  "oil",
-  "viscous",
-  "chewy",
-  "mouth-coating",
-  "coating"
- ],
- "Waxy": [
-  "wax",
-  "beeswax"
- ],
- "Astringent": [
-  "dry",
-  "drying",
-  "tannic",
-  "tannin",
-  "tannins",
-  "grippy"
- ],
- "Tart": [
-  "sour",
-  "tartness",
-  "acidic",
-  "citric",
-  "vinegar",
-  "vinegary"
- ],
- "Bitter": [
-  "bitterness",
-  "aperol",
-  "campari",
-  "amaro"
- ],
- "Salty": [
-  "salt",
-  "saline",
-  "brine",
-  "briny",
-  "sea spray",
-  "maritime"
- ],
- "Ethanol": [
-  "heat",
-  "hot",
-  "boozy",
-  "alcohol",
-  "alcohol burn",
-  "high proof",
-  "barrel proof",
-  "cask strength",
-  "spirity"
- ],
- "Warming": [
-  "warmth",
-  "hug",
-  "kentucky hug"
- ],
- "Sulfur": [
-  "sulphur",
-  "sulfury",
-  "sulphury",
-  "struck match",
-  "matchstick",
-  "matchsticks",
-  "rotten egg",
-  "rotten eggs",
-  "onion",
-  "onions",
-  "garlic",
-  "cauliflower",
-  "cabbage"
- ],
- "Rubber": [
-  "rubbery"
- ],
- "Solvent": [
-  "acetone",
-  "nail polish",
-  "paint thinner",
-  "varnish",
-  "gasoline",
-  "diesel",
-  "kerosene",
-  "petrol"
- ],
- "Metallic": [
-  "metal",
-  "coppery",
-  "tinny",
-  "copper pennies"
- ],
- "Soapy": [
-  "soap",
-  "dishwater"
- ]
-};
-
-// Phrases that only name a group (L2): the group is tagged, never guessed leaves.
-const PHRASES = {"baking spice": ["Baking"], "baking spices": ["Baking"], "warm spices": ["Baking"], "stone fruit": ["Stone"], "stone fruits": ["Stone"], "dried fruit": ["Dried"], "dried fruits": ["Dried"], "berry": ["Berry"], "berries": ["Berry"], "jam": ["Berry"], "jammy": ["Berry"], "citrus": ["Citrus"], "tropical": ["Tropical"], "tropical fruit": ["Tropical"], "mango": ["Tropical"], "papaya": ["Tropical"], "passion fruit": ["Tropical"], "kiwi": ["Tropical"], "grain": ["Grain"], "grainy": ["Grain"], "cereal": ["Grain"], "oat": ["Grain"], "oats": ["Grain"], "oatmeal": ["Grain"], "granola": ["Grain"], "earthy": ["Ground"], "earth": ["Ground"], "dirt": ["Ground"], "soil": ["Ground"], "forest floor": ["Ground"], "potato": ["Ground"], "carrot": ["Ground"], "oak": ["Oak"], "oaky": ["Oak"], "wood": ["Oak"], "woody": ["Oak"], "barrel": ["Oak"], "nutty": ["Nuts"], "nuts": ["Nuts"], "sugar": ["Syrupy"], "syrup": ["Syrupy"], "syrupy": ["Syrupy"], "simple syrup": ["Syrupy"], "candy": ["Candy"], "candied": ["Candy"]};
-
-// Every term -> its leaves, longest first, so "dr pepper" claims its words before "pepper" can.
-const TERMS = (function () {
-  const list = [];
-  for (const r of RAW) {
-    const n = r.l3.toLowerCase();
-    list.push([n, [r.l3]]);
-    list.push([/(s|sh|ch|x)$/.test(n) ? n + 'es' : /[^aeiou]y$/.test(n) ? n.slice(0, -1) + 'ies' : n + 's', [r.l3]]);
-    (SYNONYMS[r.l3] || []).forEach(w => list.push([w, [r.l3]]));
-  }
-  Object.keys(PHRASES).forEach(w => list.push([w, PHRASES[w]]));
-  return list.sort((a, b) => b[0].length - a[0].length);
-})();
-
-function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-
-// Leaves a note mentions, in the order they're written.
-function leavesIn(text) {
-  let t = ' ' + (text || '').toLowerCase().replace(/[‘’]/g, "'") + ' ';
-  const hits = [];
-  for (const [term, leaves] of TERMS) {
-    const re = new RegExp('(^|[^a-z])(' + reEsc(term).replace(/ /g, '[\\s-]+') + ')(?![a-z])', 'g');
-    let m;
-    while ((m = re.exec(t))) {
-      const at = m.index + m[1].length, len = m[2].length;
-      leaves.forEach((leaf, i) => hits.push({ leaf, at: at + i / 10 }));
-      // Blank the matched words so a shorter term can't claim them again.
-      t = t.slice(0, at) + ' '.repeat(len) + t.slice(at + len);
-      re.lastIndex = at + len;
-    }
-  }
-  const seen = new Set(), out = [];
-  hits.sort((a, b) => a.at - b.at).forEach(h => { if (!seen.has(h.leaf)) { seen.add(h.leaf); out.push(h.leaf); } });
-  return out;
+// Same word-to-flavor matching as the Interactive Tasting Map (interactive-flavor-wheel.html),
+// so this static map lights up exactly the flavors the taster saw picked there. The text in
+// each box is the source of truth: notes typed by hand are traced the same way.
+// Keep this block in sync with the Interactive Tasting Map when its vocabulary changes.
+const LEAF = new Map(), GROUP = new Map();
+for (const fam of layout) for (const sub of fam.subs) {
+  GROUP.set(sub.name, { name: sub.name, family: fam.name, start: sub.start, end: sub.end, leaves: sub.leaves.map(l => l.name) });
+  for (const lf of sub.leaves) LEAF.set(lf.name, { name: lf.name, family: fam.name, group: sub.name, src: lf.src, start: lf.start, end: lf.end });
 }
 
+// What gets typed into the box when a whole group is clicked, and what traces back to that group.
+const APPEND = {
+  Flower:'flowers', Perfumed:'perfumed notes', Stone:'stone fruit', Orchard:'orchard fruit', Berry:'berries', Citrus:'citrus',
+  Tropical:'tropical fruit', Dried:'dried fruit', Grain:'grain notes', Baked:'baked goods', Mash:'mash notes', Green:'green notes',
+  Ground:'earthy notes', Oak:'oak', Lactone:'lactone notes', Aromatic:'aromatic wood', Smoke:'smoke notes', Baking:'baking spices',
+  Pungent:'pungent spice', Cooling:'cooling notes', Rich:'rich notes', Syrupy:'syrupy sweetness', Candy:'candy', Dairy:'dairy',
+  Soda:'soda', Finishing:'cask finish', Nuts:'nuts', Meaty:'meaty notes', Texture:'mouthfeel', Taste:'basic taste', Heat:'heat',
+  Sulfury:'sulfury notes', Chemical:'chemical notes'
+};
 
-// A group tag is redundant when one of its leaves is already named in the same note.
-const GROUP_NAMES = new Set(RAW.map(r => r.l2));
-const GROUP_OF = Object.fromEntries(RAW.map(r => [r.l3, r.l2]));
-function tidy(tags) { return tags.filter(t => !GROUP_NAMES.has(t) || !tags.some(x => GROUP_OF[x] === t)); }
+// Prose to wheel. Phrases separated by ';', flavors by '+'. A leading '~' marks a raw regex.
+// Follows the Tasting Map Agent synonym table; anything not listed falls back to the leaf and group names.
+const SYN = [
+  ['wild flower;honeysuckle;orange blossom;peach blossom','Blossom'],
+  ['lavender;jasmine;lilac;potpourri;cologne;perfumed;scented','Perfume'],
+  ['floral;flower;petals','Flower'],
+  ['tangerine;mandarin;clementine;orange peel;orange zest','Orange'],
+  ['lime;yuzu;lemon zest;lemon peel','Lemon'],
+  ['raspberry;strawberry;cranberry;red fruit','Red Berry'],
+  ['blackberry;black raspberry;blueberry;black currant;cassis;dark fruit','Dark Berry'],
+  ['maraschino;black cherry','Cherry'],
+  ['nectarine','Peach'],
+  ['applesauce;apple pie;cider','Apple'],
+  ['sultana;golden raisin','Raisin'],
+  ['dried plum','Prune'],
+  ['bubblegum;juicy fruit','Bubble Gum'],
+  ['sweet corn;grits;masa;cornmeal;corn husk','Corn'],
+  ['malted barley;barley;malty;malted','Malt'],
+  ['rye bread;brown bread;cornbread;corn bread;toast;sourdough;baguette;pretzel;soft pretzel;bready','Bread'],
+  ['biscuit;graham cracker;graham;shortbread;sugar cookie;cookie;cracker','Biscuit/Graham'],
+  ['croissant;danish;doughnut;donut;pie crust','Pastry'],
+  ['yeasty;dough','Yeast'],
+  ['green bean;bean water;edamame;pinto;pinto beans;black beans','Green Bean'],
+  ['straw','Hay'],
+  ['grassy;cut grass','Grass'],
+  ['herbs;herb;tarragon;basil;thyme;sage;rosemary','Herbal'],
+  ['clay;wet stone;slate;flint;chalk;limestone;minerality','Mineral'],
+  ['funky;barley funk;texas funk','Funk'],
+  ['earthy;earth;soil','Ground'],
+  ['sawdust;pencil shavings;raw oak;fresh oak;young oak;green oak','Green Oak'],
+  ['toasted barrel;toasty oak','Toasted Oak'],
+  ['charred;charcoal;barrel char;charred barrel;char','Charred Oak'],
+  ['structured oak','Toasted Oak+Astringent'],
+  ['tannic oak;dry oak','Astringent+Oak'],
+  ['cigar box','Cedar'],
+  ['dill pickle;pickle;pickles','Dill'],
+  ['pine;resin;pine needles;pine resin','Pine/Resin'],
+  ['smoke;smoky;smokey;campfire;bonfire;wood fire','Wood Smoke'],
+  ['peat;peated;peaty','Peat Smoke'],
+  ['iodine;antiseptic;band-aid;band aid;cough lozenge;carbolic','Medicinal'],
+  ['red hots;cinnamon red hots;cinnamon candy;cassia','Cinnamon'],
+  ['ginger snap;gingerbread','Ginger'],
+  ['baking spice','Baking'],
+  ['chili;chile;cayenne;jalapeno;capsaicin;red pepper','Hot Pepper'],
+  ['pepper;peppercorn;white pepper;cracked pepper','Black Pepper'],
+  ['dr pepper;dr. pepper;doctor pepper;coke;pepsi','Cola'],
+  ['menthol;eucalyptus;halls;hall\'s;spearmint;peppermint','Mint'],
+  ['anise;licorice;liquorice;fennel;star anise','Anise/Licorice'],
+  ['saddle;suede','Leather'],
+  ['cigar;pipe tobacco;cigarette','Tobacco'],
+  ['espresso;coffee beans;cold brew','Coffee'],
+  ['black tea;earl grey;green tea;chamomile','Tea'],
+  ['vanilla bean;vanilla extract','Vanilla'],
+  ['caramel sauce;salted caramel;dulce de leche','Caramel'],
+  ['demerara;turbinado;piloncillo;muscovado','Brown Sugar'],
+  ['treacle;sorghum','Molasses'],
+  ['maple;pancake syrup','Maple Syrup'],
+  ['sticky toffee;english toffee;taffy','Toffee'],
+  ['burnt caramel;caramelized sugar;creme brulee;brulee','Burnt Sugar'],
+  ['honeycomb','Honey'],
+  ['smores;s\'mores;fluff','Marshmallow'],
+  ['frosting;buttercream;glaze;powdered sugar;confectioner\'s sugar;confectioners sugar','Icing'],
+  ['mocha;pain au chocolat;fudge;dark chocolate;milk chocolate','Chocolate'],
+  ['cacao;cocoa powder;cocoa nibs;cacao nibs','Cocoa'],
+  ['buttered;buttery;brown butter;popcorn','Butter'],
+  ['clotted cream;whipped cream;vanilla cream;cream pie;ice cream;creamer;pudding;banana pudding;flan','Cream/Custard'],
+  ['custard','Cream/Custard'],
+  ['root beer;sarsaparilla','Cream Soda'],
+  ['simple syrup;table sugar','Syrupy'],
+  ['grape;grapes;merlot;cabernet;pinot;zinfandel','Red Wine'],
+  ['sherry;port;px;pedro ximenez;oloroso;madeira;marsala','Fortified Wine'],
+  ['cognac;armagnac','Brandy'],
+  ['nutty;nut','Nuts'],
+  ['spanish peanuts;peanut butter','Peanut'],
+  ['marzipan;amaretto','Almond'],
+  ['roasted meat;roast beef;pot roast','Roast Meat'],
+  ['bbq;barbecue;bacon;jerky;brisket;pulled pork','Smoked Meat'],
+  ['silky;velvety;round mouthfeel','Creamy'],
+  ['viscous;coating;mouth coating;mouth-coating;slick','Oily'],
+  ['candle wax;beeswax','Waxy'],
+  ['watery;waterlogged;watered down','Thin'],
+  ['tannic;tannin;drying;astringency','Astringent'],
+  ['vinegar;citric;acidic;acidity;~sour(?!\\s+mash)','Tart'],
+  ['bitterness;aperol;campari;amaro;bitters','Bitter'],
+  ['brine;briny;salt;saline;sea spray;salinity;sea salt','Salty'],
+  ['alcohol burn;alcohol heat;prickle;prickly','Ethanol'],
+  ['warmth;hug;kentucky hug;oregon hug','Warming'],
+  ['sulphur;struck match;match head;rotten egg;burnt match','Sulfur'],
+  ['rubber cement;burnt rubber;latex;eraser;tire','Rubber'],
+  ['acetone;nail polish;nail polish remover;paint thinner;glue;varnish;lacquer;rubbing alcohol','Solvent'],
+  ['metal;copper;penny;tin foil','Metallic'],
+  ['soap;lye;detergent','Soapy']
+];
+
+const DICT = (() => {
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  const entries = [];
+  const add = (phrase, names) => {
+    names = names.filter(n => LEAF.has(n) || GROUP.has(n));
+    if (!names.length) return;
+    let src, len;
+    if (phrase[0] === '~') { src = phrase.slice(1); len = 5; }
+    else {
+      const w = phrase.toLowerCase().split(' ').map(esc).join('\\s+');
+      src = /y$/.test(phrase) ? w.slice(0, -1) + '(?:y|ies)' : w + '(?:s|es)?';
+      len = phrase.length;
+    }
+    entries.push({ re: new RegExp('\\b' + src + '\\b', 'gi'), names, len });
+  };
+  for (const [ph, nm] of SYN) for (const p of ph.split(';')) add(p, nm.split('+'));
+  for (const n of LEAF.keys()) if (!n.includes('/')) add(n.toLowerCase(), [n]);
+  for (const [g, p] of Object.entries(APPEND)) add(p, [g]);
+  return entries.sort((a, b) => b.len - a.len);
+})();
+
+// trace(text): longest phrase first, each word used once. Returns Map name -> {count, spans}.
+function trace(text) {
+  const src = String(text || '');
+  const w0 = src.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’]/g, "'").toLowerCase();
+  let w = w0;
+  const hits = [];
+  for (const d of DICT) {
+    d.re.lastIndex = 0;
+    w = w.replace(d.re, (...a) => {
+      const off = a[a.length - 2];
+      hits.push({ i: off, e: off + a[0].length, names: d.names });
+      return ' '.repeat(a[0].length);
+    });
+  }
+  hits.sort((x, y) => x.i - y.i);
+  const found = new Map();
+  for (const h of hits) for (const n of h.names) {
+    const o = found.get(n) || { count: 0, spans: [] };
+    o.count++; o.spans.push([h.i, h.e]); found.set(n, o);
+  }
+  return { found, aligned: w0.length === src.length };
+}
+function tagObj(name) {
+  const lf = LEAF.get(name);
+  if (lf) return { name, level: 'leaf', family: lf.family, group: lf.group };
+  const g = GROUP.get(name);
+  return { name, level: 'group', family: g.family, group: name };
+}
+function traceText(text) { return derive(trace(text).found, {}).map(tagObj); }
+
+// Drop a group when one of its own leaves is named, and honour chips the taster has removed.
+function derive(found, hidden) {
+  for (const n of Object.keys(hidden)) if (!found.has(n) || found.get(n).count > hidden[n]) delete hidden[n];
+  const names = [...found.keys()].filter(n => !(n in hidden));
+  const leafGroups = new Set(names.filter(n => LEAF.has(n)).map(n => LEAF.get(n).group));
+  return names.filter(n => !(GROUP.has(n) && leafGroups.has(n)));
+}
+
+// Flavors a note names, in the order written (a group drops out when one of its leaves is named).
+function leavesIn(text) { return derive(trace(text).found, {}); }
+const GROUP_NAMES = new Set(GROUP.keys());
+function tidy(tags) { return tags; }
 
 //============================================================
 // PAGE
@@ -1503,7 +1012,7 @@ function tidy(tags) { return tags.filter(t => !GROUP_NAMES.has(t) || !tags.some(
         '<ul class="note-tags">' + tags + '</ul></article>';
     }).join('');
     if (!total) {
-      $('mUnmatched').textContent = 'None of your notes named a flavor on the wheel yet. Edit this tasting in My Tastings with words like vanilla, cherry, oak or black pepper to light it up.';
+      $('mUnmatched').textContent = 'None of your notes named a flavor on the wheel yet. Open this tasting in My Tastings and click into Nose, Palate or Finish to pick flavors on the Interactive Tasting Map.';
       $('mUnmatched').hidden = false;
     }
     tagWheel(TASTING);

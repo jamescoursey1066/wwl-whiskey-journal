@@ -208,6 +208,27 @@
   .dlg-body p+p{margin-top:10px;}
   .dlg-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px;}
   a.save{text-decoration:none;display:inline-block;}
+
+  /* Interactive Tasting Map dialog (opened from the Nose / Palate / Finish boxes) */
+  .wheel-dlg{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .wheel-dlg[hidden]{display:none;}
+  .wheel-card{position:relative;background:#F4ECDA;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;width:min(1240px,100%);height:min(94vh,1000px);
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);}
+  .wheel-head{padding:16px 56px 12px 22px;border-bottom:1px solid rgba(204,153,0,.45);background:#FAF6EC;}
+  .wheel-head .dlg-kicker{margin-bottom:4px;}
+  .wheel-head h2{font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:20px;letter-spacing:.04em;color:var(--cream);line-height:1.25;}
+  .wheel-head .wheel-sub{font-size:15px;color:var(--muted);font-style:italic;margin-top:2px;}
+  .wheel-frame-wrap{flex:1;min-height:0;position:relative;}
+  .wheel-frame-wrap iframe{width:100%;height:100%;border:0;display:block;}
+  .wheel-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:italic;color:var(--muted);font-size:17px;pointer-events:none;}
+  .wheel-loading[hidden]{display:none;}
+  .wheel-foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:flex-end;padding:12px 22px;border-top:1px solid rgba(204,153,0,.45);background:#FAF6EC;}
+  .wheel-foot .wheel-tip{margin-right:auto;font-size:15px;color:var(--muted);font-style:italic;}
+  .wheel-x{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;}
+  .wheel-x:hover{color:var(--cream);}
+  textarea.wheel-field{cursor:pointer;}
+  textarea.wheel-field:focus{cursor:text;}
+  @media (max-width:600px){ .wheel-dlg{padding:0;} .wheel-card{height:100%;border-radius:0;} .wheel-foot .wheel-tip{display:none;} }
   .zoom{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;cursor:zoom-out;}
   .zoom[hidden]{display:none;}
   .zoom img{max-width:88vw;max-height:88vh;object-fit:contain;}
@@ -326,9 +347,11 @@
             <div class="sub" id="fCustomSub" hidden>Type the new expression&rsquo;s name. Suggestions come from the xRBEU Catalog and your own Independent Tastings.</div>
           </div>
           <div class="specs" id="fSpecs"></div>
-          <div class="field full"><label for="fNose">Nose</label><textarea id="fNose"></textarea></div>
-          <div class="field full"><label for="fPalate">Palate</label><textarea id="fPalate"></textarea></div>
-          <div class="field full"><label for="fFinish">Finish</label><textarea id="fFinish"></textarea></div>
+          <div class="field full"><label for="fNose">Nose</label><textarea id="fNose" class="wheel-field" aria-describedby="fWheelSub"></textarea></div>
+          <div class="field full"><label for="fPalate">Palate</label><textarea id="fPalate" class="wheel-field" aria-describedby="fWheelSub"></textarea></div>
+          <div class="field full"><label for="fFinish">Finish</label><textarea id="fFinish" class="wheel-field" aria-describedby="fWheelSub"></textarea>
+            <div class="sub" id="fWheelSub">Click into Nose, Palate or Finish to pick flavors on the Interactive Tasting Map. After you save the map, you can still type in these boxes.</div>
+          </div>
           <div class="field"><label for="fRating">Rating (1&ndash;100)</label><input type="number" id="fRating" min="1" max="100" step="1"></div>
           <div class="field"><label for="fPrice">Bottle Price ($)</label><input type="number" id="fPrice" min="1" step="0.01" inputmode="decimal">
             <div class="sub" id="fPriceSub">Used to score this tasting in your EU.</div>
@@ -401,6 +424,26 @@
     <h2 id="dlgTitle"></h2>
     <div class="dlg-body" id="dlgBody"></div>
     <div class="dlg-actions" id="dlgActions"></div>
+  </div>
+</div>
+<!-- Interactive Tasting Map: pick Nose / Palate / Finish flavors on the wheel -->
+<div class="wheel-dlg" id="wheelDlg" role="dialog" aria-modal="true" aria-labelledby="wheelTitle" hidden>
+  <div class="wheel-card">
+    <button type="button" class="wheel-x" id="wheelX" aria-label="Close without saving">&#x2715;</button>
+    <div class="wheel-head">
+      <p class="dlg-kicker">INTERACTIVE TASTING MAP</p>
+      <h2 id="wheelTitle"></h2>
+      <div class="wheel-sub" id="wheelSub"></div>
+    </div>
+    <div class="wheel-frame-wrap">
+      <div class="wheel-loading" id="wheelLoading">Opening the flavor wheel&hellip;</div>
+      <iframe id="wheelFrame" title="Interactive Tasting Map"></iframe>
+    </div>
+    <div class="wheel-foot">
+      <span class="wheel-tip">Pick Nose, Palate or Finish, then click what you taste.</span>
+      <button type="button" class="ghost" id="wheelCancel">Cancel</button>
+      <button type="button" class="save" id="wheelSave">Save</button>
+    </div>
   </div>
 </div>
 <div class="zoom" id="zoom" hidden><img id="zoomImg" src="" alt=""></div>
@@ -863,6 +906,7 @@
   dlg.addEventListener('click', function(ev){ if(ev.target===dlg || ev.target.hasAttribute('data-close')) closeDialog(); });
   document.addEventListener('keydown', function(ev){
     if(ev.key!=='Escape') return;
+    if(!wheelDlg.hidden){ closeWheel(); return; }
     if(!el('zoom').hidden){ el('zoom').hidden=true; return; }
     if(noteModal.classList.contains('open')){ closeNote(); return; }
     if(!dlg.hidden) closeDialog();
@@ -881,6 +925,92 @@
       actions:'<a class="save" href="#eu">Go to My EUs</a><button type="button" class="ghost" data-close>Not now</button>'
     });
   }
+
+  // ------------------------------------------- interactive tasting map
+  // Clicking (or tabbing) into Nose, Palate or Finish opens the Interactive Tasting Map for the
+  // expression chosen above. Save copies the dialog's notes back into the three boxes; Cancel or
+  // the X leaves them as they were. Once the dialog closes, the box keeps focus so the taster can
+  // still type in it; leaving the box and clicking back in opens the map again.
+  var WHEEL_SRC='interactive-flavor-wheel.html?embed=1';
+  var wheelDlg=el('wheelDlg'), wheelFrame=el('wheelFrame');
+  var PHASE_FIELD={ nose:fNose, palate:fPalate, finish:fFinish };
+  var wheel={ ready:false, pending:null, profile:null, returnTo:null, skip:null };
+  var lastTab=0;
+
+  function currentExprInfo(){
+    var m=mode();
+    if(m==='saved'){ var r=rowById(fExpr.value); return r ? { name:r.expression, event:r.event_name } : null; }
+    if(m==='none'){ var n=fCustom.value.trim(); return n ? { name:n, event:OTHER_EVENT } : null; }
+    return fExpr.value ? { name:fExpr.value, event:fEvent.value } : null;
+  }
+  function wheelApi(){ try{ return wheelFrame.contentWindow && wheelFrame.contentWindow.BuhlohWheel || null; }catch(e){ return null; } }
+  function wheelPost(msg){ try{ wheelFrame.contentWindow.postMessage(msg,'*'); }catch(e){} }
+  function pushWheel(p, phase){
+    var api=wheelApi();
+    if(api){ api.clear(); api.setProfile(p); api.setActive(phase); return; }
+    wheelPost({ type:'buhloh-wheel:clear' }); wheelPost({ type:'buhloh-wheel:set', profile:p }); wheelPost({ type:'buhloh-wheel:active', phase:phase });
+  }
+  function wheelReady(){
+    if(wheel.ready) return;
+    wheel.ready=true; el('wheelLoading').hidden=true;
+    // Escape inside the wheel closes the dialog too (same-origin frame).
+    try{ wheelFrame.contentWindow.document.addEventListener('keydown', function(ev){ if(ev.key==='Escape') closeWheel(); }); }catch(e){}
+    if(wheel.pending){ pushWheel(wheel.pending.p, wheel.pending.phase); wheel.pending=null; }
+  }
+  window.addEventListener('message', function(ev){
+    if(ev.source!==wheelFrame.contentWindow || !ev.data || typeof ev.data!=='object') return;
+    if(ev.data.type==='buhloh-wheel:ready') wheelReady();
+    else if(ev.data.type==='buhloh-wheel:change') wheel.profile=ev.data.profile;
+  });
+  wheelFrame.addEventListener('load', function(){ if(wheelApi()) wheelReady(); });
+
+  function openWheel(phase){
+    var info=currentExprInfo();
+    if(!info){
+      setMsg('Choose an expression at the top of My Tastings first, then pick its flavors on the Tasting Map.','error');
+      (mode()==='none' ? fCustom : fExpr).focus(); return;
+    }
+    clearMsg();
+    el('wheelTitle').textContent=info.name;
+    el('wheelSub').textContent = info.event===OTHER_EVENT ? 'Independent Tasting' : (info.event||'');
+    wheel.returnTo=PHASE_FIELD[phase]; wheel.profile=null;
+    var start={ nose:fNose.value, palate:fPalate.value, finish:fFinish.value };
+    wheelDlg.hidden=false; document.body.style.overflow='hidden';
+    if(wheel.ready) pushWheel(start, phase);
+    else { wheel.pending={ p:start, phase:phase }; if(!wheelFrame.getAttribute('src')) wheelFrame.src=WHEEL_SRC; }
+    el('wheelSave').focus();
+  }
+  function closeWheel(){
+    if(wheelDlg.hidden) return;
+    wheelDlg.hidden=true; document.body.style.overflow='';
+    var f=wheel.returnTo; wheel.returnTo=null;
+    if(f){ wheel.skip=f; f.focus(); }
+  }
+  function saveWheel(){
+    var api=wheelApi(), notes=null;
+    if(api) notes=api.getFields();
+    else if(wheel.profile) notes={ nose:wheel.profile.nose.notes, palate:wheel.profile.palate.notes, finish:wheel.profile.finish.notes };
+    if(notes){ fNose.value=notes.nose||''; fPalate.value=notes.palate||''; fFinish.value=notes.finish||''; }
+    closeWheel();
+  }
+  el('wheelSave').addEventListener('click', saveWheel);
+  el('wheelCancel').addEventListener('click', closeWheel);
+  el('wheelX').addEventListener('click', closeWheel);
+
+  document.addEventListener('keydown', function(ev){ if(ev.key==='Tab') lastTab=Date.now(); }, true);
+  Object.keys(PHASE_FIELD).forEach(function(phase){
+    var f=PHASE_FIELD[phase];
+    // A click into a box that isn't already being typed in opens the map.
+    f.addEventListener('mousedown', function(ev){
+      if(document.activeElement===f || ev.button!==0) return;
+      ev.preventDefault(); openWheel(phase);
+    });
+    // Tabbing into a box opens it too; focus coming back from the dialog (or the window) doesn't.
+    f.addEventListener('focus', function(){
+      if(wheel.skip===f){ wheel.skip=null; return; }
+      if(Date.now()-lastTab<600) openWheel(phase);
+    });
+  });
 
   el('entryForm').addEventListener('submit', function(e){
     e.preventDefault(); clearMsg();
