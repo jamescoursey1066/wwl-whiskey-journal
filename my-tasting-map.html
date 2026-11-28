@@ -992,6 +992,9 @@ function tidy(tags) { return tags; }
     const spec = [];
     if (r.category) spec.push(esc(r.category));
     if (r.rating != null) spec.push('<b>Rated ' + esc(r.rating) + '</b>');
+    // EU score as shown on My Catalog (passed in the link from there).
+    const eu = params.get('eu');
+    if (eu && /^-?\d+(\.\d+)?$/.test(eu)) spec.push('<b>' + esc((params.get('abbr') || 'EU').slice(0, 12)) + ' ' + esc(eu) + '</b>');
     if (r.bbb) spec.push(esc(r.bbb));
     $('mSpec').innerHTML = spec.join(' &middot; ');
     const d = (r.event_date || r.created_at || '').slice(0, 10).split('-');
