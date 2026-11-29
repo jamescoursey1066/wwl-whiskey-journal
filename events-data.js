@@ -36,7 +36,7 @@ window.WWL_EVENTS = [
     pairing: "guides/over-a-barrel-food-pairing-guide.pdf"
   },
   {
-    name: "Go With The Grain", date: "2027-02-07",
+    name: "Against The Grain", date: "2027-02-07",
     tag: "A deep dive into non-traditional mashbills.",
     expressions: [
       { name: "Koval Millet Whiskey", msrp: 52.99, category: "", mashbill: "", age: "", proof: "" },
