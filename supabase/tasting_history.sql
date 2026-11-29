@@ -76,3 +76,11 @@ cross join (values
 ) as v(event_name,event_date,expression,category,nose,palate,finish,rating,fr,finr,bbb,note)
 where u.email = 'REPLACE_WITH_YOUR_TEST_USER_EMAIL'
 on conflict (user_id, event_name, expression) do nothing;
+
+-- Bottle photo found for this record (added 2026-11-29). The portal fills it from the
+-- bottle-image Edge Function (supabase/functions/bottle-image) when the expression has no
+-- photo in events-data.js or the xRBEU Catalog. Safe to re-run.
+alter table public.tasting_history add column if not exists image_url text;
+alter table public.tasting_history drop constraint if exists tasting_history_image_url_https;
+alter table public.tasting_history add constraint tasting_history_image_url_https
+  check (image_url is null or (image_url ~ '^https://' and length(image_url) <= 2000));

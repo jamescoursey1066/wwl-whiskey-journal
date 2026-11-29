@@ -1041,6 +1041,8 @@
       first_round_rank: numOrNull(fFirst.value), final_round_rank: numOrNull(fFinal.value),
       personal_note: strOrNull(fNote.value)
     };
+    var prev=editingId ? rowById(editingId) : null;
+    if(prev && prev.expression!==exprName) row.image_url=null;
     saveBtn.disabled=true; var lbl=saveBtn.textContent; saveBtn.textContent='Saving…';
     // Edits update by id; new tastings upsert on (user, event, expression).
     var q = editingId ? sb.from('tasting_history').update(row).eq('id',editingId)
@@ -1080,7 +1082,7 @@
   // One display row per tasting, carrying everything the table sorts and filters on.
   function catalogRows(){
     var out=ROWS.map(function(r){
-      var cr=catalogRowFor(r);
+      var cr=catalogRowFor(r), ex=findExpr(findEvent(r.event_name), r.expression);
       var price=r.price!=null && Number(r.price)>0 ? Number(r.price) : null;
       if(price==null){ var m=msrpFor(r.event_name, r.expression); if(m) price=m.price; }
       var rating=r.rating!=null ? Number(r.rating) : null;
@@ -1088,7 +1090,7 @@
       var proof=proofFor(r, cr);
       return { src:r, name:r.expression, event:r.event_name, category:r.category, rating:rating, price:price,
         eu:eu, tier:eu!=null ? tierOf(eu) : null, fair:EU && rating!=null ? fairOf(EU, rating) : null,
-        proof:proof, ppp:price!=null && proof ? price/proof : null, bbb:r.bbb||null, img:cr && cr.img ? cr.img : null,
+        proof:proof, ppp:price!=null && proof ? price/proof : null, bbb:r.bbb||null, img:r.image_url || (ex && ex.img) || (cr && cr.img) || null,
         hasMap:!!(r.nose||r.palate||r.finish), note:r.personal_note||'' };
     });
     // Rank by EU score, best first; unscored tastings follow, by rating.
@@ -1179,6 +1181,31 @@
       '</tr>';
     }).join('');
     body._rows=rows;
+    findMissingImages(all);
+  }
+
+  // Bottle photos for records with none from the event list or the xRBEU Catalog (usually
+  // Independent Tastings): the bottle-image Edge Function searches the web (Brave image
+  // search) and the result is saved on the record, so each one is looked up only once.
+  var IMG_TRIED={}, imgBusy=false;
+  function findMissingImages(rows){
+    if(imgBusy || !sb.functions) return;
+    var todo=rows.filter(function(x){ return !x.img && x.src && x.src.id && !IMG_TRIED[x.src.id]; });
+    if(!todo.length) return;
+    imgBusy=true;
+    (function next(){
+      var x=todo.shift();
+      if(!x){ imgBusy=false; return; }
+      IMG_TRIED[x.src.id]=1;
+      sb.functions.invoke('bottle-image',{ body:{ name:x.name } }).then(function(res){
+        var u=res && !res.error && res.data ? res.data.image : null;
+        if(!u || !/^https:\/\//.test(u)) return next();
+        return sb.from('tasting_history').update({ image_url:u }).eq('id',x.src.id).then(function(r2){
+          if(!r2.error){ x.src.image_url=u; renderMyCatalog(); }
+          next();
+        });
+      }).catch(function(){ next(); });
+    })();
   }
 
   // ---------------------------------------------- note pop-up (row click)
