@@ -49,8 +49,13 @@ Deno.serve(async (req) => {
   const { data: who } = await sb.auth.getUser(auth.replace(/^Bearer\s+/i, ""));
   if (!who?.user) return json({ error: "sign in required" }, 401);
 
-  const key = Deno.env.get("BRAVE_API_KEY");
-  if (!key) return json({ error: "BRAVE_API_KEY is not set" }, 503);
+  // Tolerate a pasted key with stray spaces, line breaks or quotation marks.
+  const key = (Deno.env.get("BRAVE_API_KEY") ?? "").trim().replace(/^["']+|["']+$/g, "").trim();
+  if (!key) {
+    // Names only (never values), to spot a misnamed secret.
+    const near = Object.keys(Deno.env.toObject()).filter((k) => /brave/i.test(k));
+    return json({ error: "BRAVE_API_KEY is not set", similar_names: near }, 503);
+  }
 
   let name = "";
   try {
@@ -64,7 +69,15 @@ Deno.serve(async (req) => {
   const r = await fetch(url, {
     headers: { "Accept": "application/json", "X-Subscription-Token": key },
   });
-  if (!r.ok) return json({ error: `image search failed (${r.status})` }, 502);
+  if (!r.ok) {
+    let detail = "";
+    try { detail = JSON.stringify((await r.json())?.error ?? null); } catch { /* not JSON */ }
+    // On a rejected key, describe its shape (never its value) to help spot a bad paste.
+    const shape = r.status === 401 || r.status === 422
+      ? { length: key.length, starts_with_BSA: key.startsWith("BSA"), inner_space: /\s/.test(key) }
+      : undefined;
+    return json({ error: `image search failed (${r.status})`, detail, key_shape: shape }, 502);
+  }
 
   const data = await r.json();
   const hit = pick(Array.isArray(data?.results) ? data.results : []);
