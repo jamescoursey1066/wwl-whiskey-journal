@@ -16,6 +16,8 @@
 // Over A Barrel); the landing page shows it in an upcoming event's dialog.
 // `card` / `cardNote` (Whiskey Tarot) are the tarot card that stands in for the
 // bottle; an upcoming event's dialog shows the card instead of the bottle name.
+// `halftime: true` marks an extra pour served between rounds (the Optional
+// Halftime Palate Cleanser); the dialog lists it last, labelled as such.
 // `firstRound` / `finalRound` (optional, 1-4) are an expression's group ranking
 // in each round; once set they show as "First Round: 2nd" etc. in the dialog.
 window.WWL_EVENTS = [
@@ -37,7 +39,8 @@ window.WWL_EVENTS = [
       { name: "Stillman’s Sonder 10 Year Straight Bourbon Whiskey", category: "Straight Bourbon (MGP-distilled; finished and bottled in Wisconsin)", mashbill: "Blend of MGP bourbon mashbills; exact percentages undisclosed", age: "10 years", proof: "94", barrel: "Andean oak (Quercus humboldtii)", img: "https://images.squarespace-cdn.com/content/v1/685d5b6c30fd1a6b6c67504f/d9b57c03-82d6-47bc-8a42-da2d9cab66a3/StillmansSonder_Bourbon_BottleandGlencairn_RickhouseTopView_April2026.jpeg" },
       { name: "Old Charter Oak Finest Oak Kentucky Straight Bourbon Whiskey", msrp: 149.99, category: "Kentucky Straight Bourbon", mashbill: "Buffalo Trace Mash Bill #1 (low-rye); exact percentages undisclosed", age: "No age statement", proof: "95", barrel: "Air-seasoned American white oak (Quercus alba) from Canton Cooperage", img: "https://cms.buffalotracedistillery.com/wp-content/uploads/2025/12/OLD_CHARTER_FINEST_OAK_BOTTLE.png" },
       { name: "Heaven Hill Grain to Glass Chinquapin LE Wheated Bourbon Whiskey", category: "Kentucky Straight Bourbon (wheated)", mashbill: "52% corn / 35% wheat / 13% malted barley", age: "7 years", proof: "105", barrel: "Chinquapin oak (Quercus muehlenbergii) from Independent Stave Company", img: "https://www.missionliquor.com/cdn/shop/files/Heaven-Hill-Grain-to-Glass-Chinquapin-Oak-Straight-Wheated-Bourbon-Whiskey-700ml.jpg?v=1762970428" },
-      { name: "Found North Cask Strength Single Barrel, Season 4 French Oak", category: "Canadian Whisky (single barrel, cask strength)", mashbill: "71% corn / 29% wheat", age: "8 years (blend of 8- to 21-year components)", proof: "117.5", barrel: "Ex-bourbon casks, new American Oak, and French Oak toasting fuel by Kelvin Cooperage", img: "https://dewinespot.co/cdn/shop/files/PB_Found-North_Single-Barrel_Cask-Strength_White-BG_2983x2983_79167715-9ea7-4b6b-975c-2808602701a1.jpg?v=1733854673" }
+      { name: "Found North Cask Strength Single Barrel, Season 4 French Oak", category: "Canadian Whisky (single barrel, cask strength)", mashbill: "71% corn / 29% wheat", age: "8 years (blend of 8- to 21-year components)", proof: "117.5", barrel: "Ex-bourbon casks, new American Oak, and French Oak toasting fuel by Kelvin Cooperage", img: "https://dewinespot.co/cdn/shop/files/PB_Found-North_Single-Barrel_Cask-Strength_White-BG_2983x2983_79167715-9ea7-4b6b-975c-2808602701a1.jpg?v=1733854673" },
+      { name: "Coursey's Folly Nano-Batch No. 1 - Oaky Oak", halftime: true, category: "Double-oaked blend of bourbons and ryes (World Whiskey League)", mashbill: "69% corn / 21% rye / 10% malted barley", age: "No age statement (blend of commercially available bourbons and ryes)", proof: "101.3", barrel: "5-liter charred barrel (double-oaked)", img: "https://jamescoursey1066.github.io/wwl-whiskey-journal/rbeu-catalog/_images_/courseys-folly-oaky-oak.png" }
     ],
     pairing: "guides/over-a-barrel-food-pairing-guide.pdf"
   },
