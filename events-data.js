@@ -14,6 +14,8 @@
 // tastings of that expression (before trying the xRBEU Catalog or an image search).
 // `abbr` is the short code written on the event's sample vials (e.g. OAB for
 // Over A Barrel); the landing page shows it in an upcoming event's dialog.
+// `card` / `cardNote` (Whiskey Tarot) are the tarot card that stands in for the
+// bottle; an upcoming event's dialog shows the card instead of the bottle name.
 // `firstRound` / `finalRound` (optional, 1-4) are an expression's group ranking
 // in each round; once set they show as "First Round: 2nd" etc. in the dialog.
 window.WWL_EVENTS = [
@@ -53,10 +55,10 @@ window.WWL_EVENTS = [
     name: "Whiskey Tarot", abbr: "Tarot", date: "2027-04-11", time: "1pm CT",
     tag: "Semi-blind tasting event: drawing four cards from the Deck of Drams.",
     expressions: [
-      { name: "Jypsi Legacy Batch 001 Blended Whiskey", msrp: 181.99, category: "", mashbill: "", age: "", proof: "", img: "https://woodencork.com/cdn/shop/products/BuyWhiskeyJYPSIBatch1TheJourneyOnline.jpg?v=1686184427" },
-      { name: "Widow Jane Lucky 13 Small Batch Bourbon", msrp: 119.99, category: "", mashbill: "", age: "", proof: "", img: "https://woodencork.com/cdn/shop/products/BuyWidowJaneLucky132023Online.jpg?v=1696383011" },
-      { name: "Bowman Brothers Small Batch", msrp: 34.99, category: "", mashbill: "", age: "", proof: "", img: "https://www.blackwellswines.com/cdn/shop/files/Bowman_Brothers_Small_Batch_Bourbon_Whiskey_600x.heic?v=1745279651&format=jpg" },
-      { name: "Still Austin Straight Bourbon Whiskey", msrp: 42.99, category: "", mashbill: "", age: "", proof: "", img: "https://shop.stillaustin.com/cdn/shop/files/Website-Shop-Bottle-musician.webp?v=1718914739&width=764" }
+      { name: "Jypsi Legacy Batch 001 Blended Whiskey", card: "The Magician", cardNote: "card I of the Major Arcana — mastery, manifestation, and the alchemical art of blending raw elements into something transcendent", msrp: 181.99, category: "", mashbill: "", age: "", proof: "", img: "https://woodencork.com/cdn/shop/products/BuyWhiskeyJYPSIBatch1TheJourneyOnline.jpg?v=1686184427" },
+      { name: "Widow Jane Lucky 13 Small Batch Bourbon", card: "Death", cardNote: "card XIII of the Major Arcana — transformation, endings that become beginnings, the rebirth on the other side of the cycle", msrp: 119.99, category: "", mashbill: "", age: "", proof: "", img: "https://woodencork.com/cdn/shop/products/BuyWidowJaneLucky132023Online.jpg?v=1696383011" },
+      { name: "Bowman Brothers Small Batch", card: "The Hierophant", cardNote: "card V of the Major Arcana — tradition, structure, and time-honored craft passed down through established institutions", msrp: 34.99, category: "", mashbill: "", age: "", proof: "", img: "https://www.blackwellswines.com/cdn/shop/files/Bowman_Brothers_Small_Batch_Bourbon_Whiskey_600x.heic?v=1745279651&format=jpg" },
+      { name: "Still Austin Straight Bourbon Whiskey", card: "The Fool", cardNote: "card of youthful creativity, fresh perspective, and fearless experimentation", msrp: 42.99, category: "", mashbill: "", age: "", proof: "", img: "https://shop.stillaustin.com/cdn/shop/files/Website-Shop-Bottle-musician.webp?v=1718914739&width=764" }
     ]
   },
   {
