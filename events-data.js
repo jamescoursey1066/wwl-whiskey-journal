@@ -12,11 +12,13 @@
 // landing page's next-event box and Event Details dialog.
 // `img` (optional) is a bottle photo URL; the portal's My Catalog shows it for
 // tastings of that expression (before trying the xRBEU Catalog or an image search).
+// `abbr` is the short code written on the event's sample vials (e.g. OAB for
+// Over A Barrel); the landing page shows it in an upcoming event's dialog.
 // `firstRound` / `finalRound` (optional, 1-4) are an expression's group ranking
 // in each round; once set they show as "First Round: 2nd" etc. in the dialog.
 window.WWL_EVENTS = [
   {
-    name: "Wheated Whispers", date: "2026-10-18", time: "1pm CT",
+    name: "Wheated Whispers", abbr: "WW", date: "2026-10-18", time: "1pm CT",
     tag: "The subtler side of sipping, featuring distilling’s softer grain.",
     expressions: [
       { name: "Old Fitzgerald Bottled-in-Bond 7 Year Old Bourbon", category: "Kentucky Straight Bourbon (wheated)", mashbill: "68% corn / 20% wheat / 12% malted barley", age: "7 years", proof: "100", firstRound: 3, finalRound: 3, img: "https://www.totalwine.com/dynamic/x1000,sq/images/2126266799/2126266799-1-fr.png" },
@@ -27,7 +29,7 @@ window.WWL_EVENTS = [
     pairing: "guides/wheated-whispers-food-pairing-guide.pdf"
   },
   {
-    name: "Over A Barrel", date: "2026-12-06", time: "1pm CT",
+    name: "Over A Barrel", abbr: "OAB", date: "2026-12-06", time: "1pm CT",
     tag: "How different oak species transform the taste of whiskey.",
     expressions: [
       { name: "Stillman’s Sonder 10 Year Straight Bourbon Whiskey", category: "Straight Bourbon (MGP-distilled; finished and bottled in Wisconsin)", mashbill: "Blend of MGP bourbon mashbills; exact percentages undisclosed", age: "10 years", proof: "94", barrel: "Andean oak (Quercus humboldtii)", img: "https://images.squarespace-cdn.com/content/v1/685d5b6c30fd1a6b6c67504f/d9b57c03-82d6-47bc-8a42-da2d9cab66a3/StillmansSonder_Bourbon_BottleandGlencairn_RickhouseTopView_April2026.jpeg" },
@@ -38,7 +40,7 @@ window.WWL_EVENTS = [
     pairing: "guides/over-a-barrel-food-pairing-guide.pdf"
   },
   {
-    name: "Against The Grain", date: "2027-02-07",
+    name: "Against The Grain", abbr: "ATG", date: "2027-02-07",
     tag: "A deep dive into non-traditional mashbills.",
     expressions: [
       { name: "Koval Millet Whiskey", msrp: 52.99, category: "", mashbill: "", age: "", proof: "", img: "https://flaviar.com/cdn/shop/files/2018070411_koval_millet_single_barrel_whiskey_original_68c8e0f2-59e9-4de7-a905-e14b4a60afa2.png?v=1761195690" },
@@ -48,7 +50,7 @@ window.WWL_EVENTS = [
     ]
   },
   {
-    name: "Whiskey Tarot", date: "2027-04-11",
+    name: "Whiskey Tarot", abbr: "Tarot", date: "2027-04-11",
     tag: "Semi-blind tasting event: drawing four cards from the Deck of Drams.",
     expressions: [
       { name: "Jypsi Legacy Batch 001 Blended Whiskey", msrp: 181.99, category: "", mashbill: "", age: "", proof: "", img: "https://woodencork.com/cdn/shop/products/BuyWhiskeyJYPSIBatch1TheJourneyOnline.jpg?v=1686184427" },
@@ -58,7 +60,7 @@ window.WWL_EVENTS = [
     ]
   },
   {
-    name: "Full-Proof", date: "2027-06-06",
+    name: "Full-Proof", abbr: "FP", date: "2027-06-06",
     tag: "Exploring how ABV affects our experience of the spirit.",
     expressions: [
       { name: "Basil Hayden Kentucky Straight Bourbon", msrp: 41.99, category: "", mashbill: "", age: "", proof: "", img: "https://woodencork.com/cdn/shop/products/00080686012405_C1N1_en-US0426_s01-US0426_s01.jpg?v=1679426543" },
@@ -68,7 +70,7 @@ window.WWL_EVENTS = [
     ]
   },
   {
-    name: "Double-Blind Experiment", date: "2027-08-08",
+    name: "Double-Blind Experiment", abbr: "DBE", date: "2027-08-08",
     tag: "WWL’s first true-blind tasting event, featuring four expressions from Buffalo Trace.",
     expressions: [
       { name: "Eagle Rare 10 Year Bourbon (2025, Japanese Export)", category: "", mashbill: "", age: "", proof: "", img: "https://cdn.shopify.com/s/files/1/0808/6326/5050/files/Eagle-Rare-10-Year-Old-Kentucky-Straight-Bourbon-Whiskey-Shadow_2cd2db20-0b7c-4f16-b7cf-879d670c3494.png?v=1769078680" },
