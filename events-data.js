@@ -48,10 +48,10 @@ window.WWL_EVENTS = [
     name: "Against The Grain", abbr: "ATG", date: "2027-02-07", time: "1pm CT",
     tag: "A deep dive into non-traditional mashbills.",
     expressions: [
-      { name: "Koval Millet Whiskey", msrp: 52.99, category: "", mashbill: "", age: "", proof: "", img: "https://flaviar.com/cdn/shop/files/2018070411_koval_millet_single_barrel_whiskey_original_68c8e0f2-59e9-4de7-a905-e14b4a60afa2.png?v=1761195690" },
-      { name: "Dettling Single Barrel Cask Strength", msrp: 99.99, category: "", mashbill: "", age: "", proof: "", img: "https://seelbachs.com/cdn/shop/files/DSCF2869_no.jpg?v=1715428908" },
-      { name: "Middle West Dark Pumpernickel Cask Strength Straight Rye Whiskey", msrp: 69.99, category: "", mashbill: "", age: "", proof: "", img: "https://www.thebarreltap.com/cdn/shop/files/Middle_West_Spirits_Cask_Strength_Dark_Pumpernickel_Rye_Whiskey.webp?v=1767735292" },
-      { name: "Wiscy City Solo Cask 10 Year", category: "", mashbill: "", age: "", proof: "", img: "_images_/Wiscy City Solo 10.jpg" }
+      { name: "Koval Millet Whiskey", msrp: 52.99, category: "Bottled-in-Bond Millet Whiskey (single cask)", mashbill: "100% millet", age: "4 years (minimum)", proof: "100", img: "https://flaviar.com/cdn/shop/files/2018070411_koval_millet_single_barrel_whiskey_original_68c8e0f2-59e9-4de7-a905-e14b4a60afa2.png?v=1761195690" },
+      { name: "Dettling Single Barrel Cask Strength", msrp: 99.99, category: "Alabama Straight Bourbon (single barrel, cask strength)", mashbill: "70% corn / 15% rye / 12% oats / 3% specialty malted grains", age: "Varies by barrel (4 years minimum)", proof: "Varies by barrel (typically 110-116)", img: "https://seelbachs.com/cdn/shop/files/DSCF2869_no.jpg?v=1715428908" },
+      { name: "Middle West Dark Pumpernickel Cask Strength Straight Rye Whiskey", msrp: 69.99, category: "Ohio Straight Rye (cask strength)", mashbill: "80% dark pumpernickel rye / 10% yellow corn / 5% soft red winter wheat / 5% two-row barley", age: "4 years (minimum)", proof: "125.3", img: "https://www.thebarreltap.com/cdn/shop/files/Middle_West_Spirits_Cask_Strength_Dark_Pumpernickel_Rye_Whiskey.webp?v=1767735292" },
+      { name: "Wiscy City Solo Cask 10 Year", category: "Straight Bourbon (single barrel, double oaked; bottled in Wisconsin)", mashbill: "75% corn / 21% sorghum / 4% malted barley", age: "10 years", proof: "112.4", img: "_images_/Wiscy City Solo 10.jpg" }
     ]
   },
   {
