@@ -11,6 +11,8 @@ Maintain the xRBEU Catalog: a ranked whiskey rating spreadsheet with an interact
 | `generate_catalog_viewer.py` | Regenerates `catalog_viewer.html` from the xlsx |
 | `bottle_images.json` | Maps each whiskey name → bottle image URL (or null) |
 | `catalog_viewer.html` | Self-contained interactive catalog viewer (generated) |
+| `generate_affinity_fingerprint.py` | Regenerates `affinity_fingerprint.html` from the xlsx, `affinity_tags.json` and `affinity_fingerprint.template.html` |
+| `affinity_tags.json` | Category and build style for each whiskey (not in the xlsx); new names get a guess the script reports |
 | `update_market_prices.py` | Updates market price data |
 
 ## Adding a New Whiskey Record — Required Steps
@@ -37,11 +39,12 @@ If no image can be found after a thorough search, set the value to `null` and no
 
 ### 4. Regenerate the catalog viewer
 Run `python3 generate_catalog_viewer.py` to rebuild `catalog_viewer.html` with the new entry and its thumbnail.
+Then run `python3 generate_affinity_fingerprint.py` to rebuild `affinity_fingerprint.html`. If it reports guessed tags, check the new entry's category and build style in `affinity_tags.json` and run it again.
 
 ## Other Important Rules
 
 - **The whiskey name in `bottle_images.json` must exactly match the name in the xlsx** (same capitalization, punctuation, spacing). The catalog viewer does a direct key lookup.
-- **Never edit `catalog_viewer.html` directly** — always regenerate it via `generate_catalog_viewer.py`.
+- **Never edit `catalog_viewer.html` or `affinity_fingerprint.html` directly** (edit the templates / `affinity_tags.json`) — always regenerate via the generator scripts.
 - **WT row 30 is a fixed anchor** — do not move or alter row 30 (Wild Turkey Rare Breed) in the spreadsheet; the xRBEU formula depends on it.
 - After any change to the xlsx or bottle_images.json, always regenerate and present the updated `catalog_viewer.html`.
 

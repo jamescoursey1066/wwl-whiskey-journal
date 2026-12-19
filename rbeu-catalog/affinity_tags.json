@@ -1,0 +1,1190 @@
+{
+  "Fighting Cock Bourbon 103 Proof": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Uncle Nearest 1884 Small Batch": {
+    "category": "US Blend/Other",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Jim Beam Black 7 Year Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Naked Malt": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Natterjack Irish Whiskey": {
+    "category": "Irish",
+    "build": [
+      "Pot still (Irish)"
+    ]
+  },
+  "Knob Creek Small Batch 9 Year": {
+    "category": "US Blend/Other",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Glendalough Pot Still Irish Whisky": {
+    "category": "Irish",
+    "build": [
+      "Pot still (Irish)"
+    ]
+  },
+  "Wyoming Whiskey Small Batch Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Barton 1792 Single Barrel": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Akashi Japanese Blended Whiskey": {
+    "category": "Japanese",
+    "build": []
+  },
+  "The Guard Bridge Blended Malt Scotch": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Michter's Unblended American Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Minor Case Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "Jim Beam Winter Reserve": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "New Riff Malted Rye": {
+    "category": "Rye",
+    "build": [
+      "Malted / multi-grain"
+    ]
+  },
+  "Templeton Rye 6 Year “The Good Stuff”": {
+    "category": "Rye",
+    "build": []
+  },
+  "Heaven’s Door Revelation Double Barrel": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Redbreast 12 Year Old Irish Whiskey": {
+    "category": "Irish",
+    "build": [
+      "Pot still (Irish)"
+    ]
+  },
+  "Journeyman Distillery Featherbone Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Oregon Spirit BiB Wheat Whiskey": {
+    "category": "US Blend/Other",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Frey Ranch BiB Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Oaklore Four Grain Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Malted / multi-grain"
+    ]
+  },
+  "Bhakta 1928 Golden Age Blend": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Ironton Rye Malt Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Heaven Hill 7 Year BiB Barrel Select": {
+    "category": "US Blend/Other",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Wild Turkey Rare Breed": {
+    "category": "US Blend/Other",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Famous Grouse Smokey Black Blended Scotch": {
+    "category": "Scotch",
+    "build": [
+      "Peated / smoky"
+    ]
+  },
+  "Lodestar American Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Glengoyne 10 Year Single Malt Scotch": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Finvara The King’s Gambit Irish Whiskey": {
+    "category": "Irish",
+    "build": []
+  },
+  "The Presidential Dram 4 Year SB BP": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "The Legendary Dark Silkie Irish Whiskey": {
+    "category": "Irish",
+    "build": []
+  },
+  "Woodford Reserve Double Oaked": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Redwood Empire Pipe Dream": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Lochlea Our Barley Single Malt": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Jack Daniel’s Bonded": {
+    "category": "US Blend/Other",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Two Stacks “The First Cut” Irish Whiskey": {
+    "category": "Irish",
+    "build": []
+  },
+  "Old Forester 1920 Prohibition Style": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Woodinville Bourbon Port Barrel Finish": {
+    "category": "Bourbon",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Chicken Cock Small Batch Whiskey": {
+    "category": "US Blend/Other",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Old Potrero 6 Year Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "Milk & Honey Classic Single Malt Whisky": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Kujira Kyojin Okinawa Japanese Whisky": {
+    "category": "Japanese",
+    "build": []
+  },
+  "Rabbit Hole Cavehill": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Windsor Supreme Canadian Whiskey (1973)": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Limvady Single Barrel Irish Whisky": {
+    "category": "Irish",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Uncle Nearest 1856 Premium Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Bib & Tucker 6 Year Small Batch Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Bottled-in-Bond",
+      "Small batch"
+    ]
+  },
+  "Slyrs Classic Single Malt Whiskey": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Kyro Malt Rye Whiskey": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Indri Trini Three Wood": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Morris Signature Australian Single Malt": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Eifel German Single Malt": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Westward Pinot Noir Cask": {
+    "category": "US Blend/Other",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Kyro Wood Smoke Rye Whiskey": {
+    "category": "New World / Emerging",
+    "build": [
+      "Peated / smoky"
+    ]
+  },
+  "Old Forester Single Barrel Barrel Strength": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask",
+      "Cask / barrel strength"
+    ]
+  },
+  "Loch Lomond 12 Year": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Lock, Stock & Barrel Vatted Straight Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "Mary Dowling Tequila Barrel Finished Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Ohishi 8 Year Ex‑Sherry Cask": {
+    "category": "Japanese",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Compass Box Peat Monster": {
+    "category": "Scotch",
+    "build": [
+      "Peated / smoky"
+    ]
+  },
+  "Barnstormer Barrel Proof Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Milk & Honey Single Cask Single Malt": {
+    "category": "New World / Emerging",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Kilchoman Sanaig Single Malt": {
+    "category": "Scotch",
+    "build": [
+      "Peated / smoky"
+    ]
+  },
+  "Sagamore Spirit 8 Year Old Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "The Lakes Whiskymaker’s Reserve No. 5": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Penderyn Madeira Finish Welsh Whisky": {
+    "category": "New World / Emerging",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Ichiro Malt & Grain Japanese Whiskey": {
+    "category": "Japanese",
+    "build": [
+      "Malted / multi-grain"
+    ]
+  },
+  "First West Small Batch Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Courage & Conviction Double Cask Reserve": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Hibiki Japanese Harmony": {
+    "category": "Japanese",
+    "build": []
+  },
+  "Hai Seas San Oaks Chinese Whiskey": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Port Askaig Islay Single Malt Scotch": {
+    "category": "Scotch",
+    "build": [
+      "Peated / smoky",
+      "Wine / dessert finish"
+    ]
+  },
+  "Thomas S. Moore Chardonnay Finish": {
+    "category": "US Blend/Other",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Westward Stout Cask": {
+    "category": "US Blend/Other",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Jimmy Red Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Sir Davis American Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Westland Garryana 9th Edition": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Orphan Barrel Rhetoric 22 Year Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Nikka Yoichi 10 Year Single Malt": {
+    "category": "Japanese",
+    "build": []
+  },
+  "Puni Vina Italian Single Malt": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Calumet Farm 16 Year Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Deer, Bear, & Moose Single Malt": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Pokeno Origin New Zealand Single Malt": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Chivas Royal Salute 21 Year Old Scotch Whisky": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Buffalo Trace Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Elmer T. Lee Single Barrel": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Eagle Rare 10 Year": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Garrison Brothers Guadalupe Straight Texas Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Stillman's Sonder 10 Year Straight Bourbon Whiskey": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Stillman's Sonder 10 Year American Single Malt Whiskey": {
+    "category": "US Single Malt",
+    "build": []
+  },
+  "Found North Single Barrel Cask Strength Season 4": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask",
+      "Cask / barrel strength"
+    ]
+  },
+  "Rabbit Hole Dareringer": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Shenk's Homestead 2025 Release": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Legent Yamazaki Cask Finished Blended Whiskey": {
+    "category": "Japanese",
+    "build": []
+  },
+  "Kavalan Classic Single Malt Whiskey": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "The Cardrona Growing Wings Single Malt Whiskey": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Kaiyo Single Cask Mizunara Oak Finish Japanese Whisky": {
+    "category": "Japanese",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Brenne French Single Malt": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Hard Truth Kentucky Sweet Mash BW1 Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Walleye Run Malted Rye Whiskey": {
+    "category": "Rye",
+    "build": [
+      "Malted / multi-grain"
+    ]
+  },
+  "Colonel E.H. Taylor Small Batch": {
+    "category": "US Blend/Other",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Wiscy City Solo Cask 10 Year": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Lagavulin 16 Year Single Malt Scotch": {
+    "category": "Scotch",
+    "build": [
+      "Peated / smoky"
+    ]
+  },
+  "J. Henry & Sons Patton Road Reserve": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Elijah Craig Toasted Barrel": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "MilHoc Premiere Flamme": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Gran Maizal Corn Whisky": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Ezra Brooks Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "J.J. Corry \"The Hanson\" Irish Whiskey": {
+    "category": "Irish",
+    "build": []
+  },
+  "Starward Solera Single Malt Whisky": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Black Button Pre-Prohibition Style Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Filey Bay Flagship Yorkshire Single Malt": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Stauning Rye Whisky": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Breckenridge Port Cask Finish": {
+    "category": "US Blend/Other",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Sonoma Cherrywood Smoked Rye": {
+    "category": "Rye",
+    "build": [
+      "Peated / smoky"
+    ]
+  },
+  "Yellowstone American Single Malt": {
+    "category": "US Single Malt",
+    "build": []
+  },
+  "Bushmills 12 Year Single Malt": {
+    "category": "Irish",
+    "build": []
+  },
+  "Copper Fox Rye Whisky": {
+    "category": "Rye",
+    "build": []
+  },
+  "Tamworth Eau de Musc": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Pursuit Triple Mash 108 Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "Pursuit Barrel Proof Rye": {
+    "category": "Rye",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Pursuit Double Oaked Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "Pursuit Sherry 108": {
+    "category": "US Blend/Other",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Pursuit Triple Mash 108 Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Pursuit Barrel Proof Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Pursuit Double Oaked": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Pursuit Honey Hog": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Michter's Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Michter's Single Barrel Rye": {
+    "category": "Rye",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Michter's Single Barrel Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Michter's Sour Mash Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Michter's Toasted Barrel Finish Kentucky Sour Mash Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Frank August Small Batch Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Old Forester 1924 10-Year-Old Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Mellow Corn": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Rabbit Hole Boxergrail": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Peerless Small Batch Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Pinhook Flagship Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "Pinhook Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Pinhook Cask Strength Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Willett Pot Still Reserve Kentucky Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Pot still (Irish)"
+    ]
+  },
+  "Old Bardstown Bottled in Bond Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Willett Family Estate 4 Year Small Batch Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Johnny Drum Private Stock": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Pure Kentucky Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Willett Family Estate 4 Year Small Batch Rye": {
+    "category": "Rye",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Noah's Mill": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Old Man Winter Cask Strength": {
+    "category": "US Blend/Other",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Very Old St. Nick Immaculata Bourbon 2026": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Very Old St. Nick Immaculata Bourbon 2022": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Very Old St. Nick Harvest Rye Cask Strength": {
+    "category": "Rye",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Wattie Boone 250th Anniversary": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Rare Perfection 15 Year Cask Strength": {
+    "category": "US Blend/Other",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Jackson Purchase Batch No. 1 - Full Proof": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Weller 107": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Weller Full Proof": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Woodford Reserve Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Woodford Reserve Batch Proof": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Woodford Reserve Distillery Series, Cabernet Finish": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Woodford Reserve Baccarat Edition": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Woodford Reserve 12-Year American Single Malt": {
+    "category": "US Single Malt",
+    "build": []
+  },
+  "Russell's Reserve 10 Year Old Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Russell's Reserve Single Barrel Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Russell's Reserve Single Barrel Rye": {
+    "category": "Rye",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Russell's Reserve 13 Year Old Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Heaven's Door Ascension Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Heaven's Door Refuge Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Heaven's Door Revival Tennessee Straight Bourbon Whiskey": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "New Riff Six-Year-Old Single Barrel Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Hirsch Small Batch Reserve Select Straight Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Michter's 10-Year Single Barrel Rye": {
+    "category": "Rye",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Central Waters 8-Year Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Still Austin The Musician Straight Bourbon Whiskey": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Yellowstone Select Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Woodford Reserve Chocolate Whisper Redux 139": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Sheep Dip “The Original Oldbury” 8 Year Pure Malt": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Barrel Bomb Wine Barrels Finish Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Starlight Bottled in Bond Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Still Austin The Artist Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Old Fitzgerald 7 Year Old Bottled-in-Bond Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Johnnie Walker Gold Label Reserve Blended Scotch": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Johnnie Walker 18 Year Blended Scotch": {
+    "category": "Scotch",
+    "build": []
+  },
+  "Johnnie Walker Blue Label Blended Scotch": {
+    "category": "Scotch",
+    "build": []
+  },
+  "High n' Wicked Foursquare Cask Finish Single Grain Irish Whiskey": {
+    "category": "Irish",
+    "build": []
+  },
+  "Heaven Hill Grain to Glass Chinquapin LE Wheated Bourbon Whiskey": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Stranahan's Blue Peak Single Malt Whiskey": {
+    "category": "US Single Malt",
+    "build": []
+  },
+  "Sekk Sato Shiki Single Grain Japanese Whisky": {
+    "category": "Japanese",
+    "build": []
+  },
+  "Bull's Head Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Jaywalk Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "American Metal Whiskey": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "The Irishman The Harvest Irish Whiskey": {
+    "category": "Irish",
+    "build": []
+  },
+  "Yellowstone Special Finishes Collection: Toasted Oak Stave Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Milam & Greene Triple Cask": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Starward Nova Single Malt Whisky": {
+    "category": "New World / Emerging",
+    "build": []
+  },
+  "Frey Ranch Farm Strength Uncut Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Breckenridge High Proof Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Templeton Fortitude Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "WhistlePig Piggyback Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Westland Flagship American Single Malt": {
+    "category": "US Single Malt",
+    "build": []
+  },
+  "Barrell Craft Foundation Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Remus Highest Rye Bourbon": {
+    "category": "Rye",
+    "build": []
+  },
+  "The Wiseman Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Stork House Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Penelope Toasted Barrel Finish Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Bardstown Origin Series Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Bardstown High Wheat Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Bardstown Origin Series Bottled in Bond Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Bardstown Origin Series Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Old Rip Van Winkle 10 Year Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Rabbit Hole Heigold Single Barrel Cask Strength Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask",
+      "Cask / barrel strength"
+    ]
+  },
+  "Rabbit Hole Heigold Kentucky Straight Bourbon Whiskey": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Rabbit Hole Starlino Vermouth Cask Finished Rye": {
+    "category": "Rye",
+    "build": []
+  },
+  "Rabbit Hole Boxergrail Kentucky Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Rabbit Hole Cavehill Four Grain Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Malted / multi-grain"
+    ]
+  },
+  "Rabbit Hole Raceking Limited Edition Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Peerless Toasted Rye Whiskey": {
+    "category": "Rye",
+    "build": []
+  },
+  "Rabbit Hole Boxergrail Single Barrel Cask Strength Rye Whiskey": {
+    "category": "Rye",
+    "build": [
+      "Single barrel / cask",
+      "Cask / barrel strength"
+    ]
+  },
+  "Rabbit Hole Dareringer Single Barrel Cask Strength Bourbon PX Sherry Finish": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask",
+      "Cask / barrel strength",
+      "Wine / dessert finish"
+    ]
+  },
+  "Rabbit Hole Cavehill Single Barrel Cask Strength Four Grain Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Malted / multi-grain",
+      "Single barrel / cask",
+      "Cask / barrel strength"
+    ]
+  },
+  "Peerless Toasted Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Peerless Double Oak Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Peerless Single Barrel 'Strawberry Mocha' Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Peerless Single Barrel 'Rob Roy' Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Peerless Single Barrel 'Key Lime Tart' Kentucky Straight Rye Whiskey": {
+    "category": "Rye",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Peerless Small Batch Kentucky Straight Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Small batch"
+    ]
+  },
+  "Jeptha Creed Four Grain Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Malted / multi-grain"
+    ]
+  },
+  "Weller Special Reserve": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Green River Full Proof Kentucky Straight Wheated Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Holladay Soft Red Wheat Rickhouse Proof Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Red Top Rye 7 Year": {
+    "category": "Rye",
+    "build": []
+  },
+  "Wild Turkey Kentucky Spirit Single Barrel Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Eagle Rare 12 Year": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Bull Run Single Barrel 15 Year Barrel Strength American Whiskey": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask",
+      "Cask / barrel strength"
+    ]
+  },
+  "Santa Fe Original Mesquite American Single Malt": {
+    "category": "US Single Malt",
+    "build": []
+  },
+  "Santa Fe Apple Brandy Cask American Single Malt": {
+    "category": "US Single Malt",
+    "build": []
+  },
+  "Santa Fe Sherry Cask American Single Malt": {
+    "category": "US Single Malt",
+    "build": [
+      "Wine / dessert finish"
+    ]
+  },
+  "Santa Fe Bottled in Bond American Single Malt": {
+    "category": "US Single Malt",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  },
+  "Santa Fe Cask Strength American Single Malt": {
+    "category": "US Single Malt",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "10th Mountain Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Blanton's Single Barrel": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Blanton's Gold Edition": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "Blanton's Straight From The Barrel Cask Strength": {
+    "category": "US Blend/Other",
+    "build": [
+      "Cask / barrel strength"
+    ]
+  },
+  "Old Charter Oak Finest Oak Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Garrison Brothers Cowboy Bourbon (2022)": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Rare Character Single Barrel Series American Light Whiskey": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Coursey's Folly Nano-Batch No. 1 - Oaky Oak": {
+    "category": "US Blend/Other",
+    "build": []
+  },
+  "New Louisville Barrel House 'Santa Cruz Candy' 7 Year Single Barrel Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Single barrel / cask"
+    ]
+  },
+  "Jack Daniel’s Single Barrel Barrel Proof Rye": {
+    "category": "Rye",
+    "build": [
+      "Single barrel / cask",
+      "Cask / barrel strength"
+    ]
+  },
+  "Old Forester 117 Series 1910 Extra Extra Old Bourbon": {
+    "category": "Bourbon",
+    "build": []
+  },
+  "Heaven Hill Bottled In Bond Double Mash 9 Year Old Kentucky Bourbon": {
+    "category": "Bourbon",
+    "build": [
+      "Bottled-in-Bond"
+    ]
+  }
+}
