@@ -78,10 +78,10 @@ window.WWL_EVENTS = [
     name: "Double-Blind Experiment", abbr: "DBE", date: "2027-08-08", time: "1pm CT",
     tag: "WWL’s first true-blind tasting event, featuring four expressions from Buffalo Trace.",
     expressions: [
-      { name: "Eagle Rare 10 Year Bourbon (2025, Japanese Export)", category: "", mashbill: "", age: "", proof: "", img: "https://cdn.shopify.com/s/files/1/0808/6326/5050/files/Eagle-Rare-10-Year-Old-Kentucky-Straight-Bourbon-Whiskey-Shadow_2cd2db20-0b7c-4f16-b7cf-879d670c3494.png?v=1769078680" },
-      { name: "Buffalo Trace", category: "", mashbill: "", age: "", proof: "", img: "https://cdn.shopify.com/s/files/1/0808/6326/5050/files/201704188_buffalo_trace_shadow_original.png?v=1769078727" },
-      { name: "Colonel E.H. Taylor Small Batch Bourbon (2025)", category: "", mashbill: "", age: "", proof: "", img: "https://cms.buffalotracedistillery.com/wp-content/uploads/2025/11/E.H.TAYLOR_SMALL_BATCH_BOTTLE.png" },
-      { name: "Benchmark Bonded Bourbon", msrp: 19.99, category: "", mashbill: "", age: "", proof: "", img: "https://seelbachs.com/cdn/shop/files/benchmark-bonded-kentucky-straight-bourbon-whiskey-std-d29f05b22b99-f23c1.jpg?v=1790954387" }
+      { name: "Eagle Rare 10 Year Bourbon (2025, Japanese Export)", category: "Kentucky Straight Bourbon", mashbill: "Buffalo Trace Mash Bill #1 (low-rye); exact percentages undisclosed", age: "10 years", proof: "90", img: "https://cdn.shopify.com/s/files/1/0808/6326/5050/files/Eagle-Rare-10-Year-Old-Kentucky-Straight-Bourbon-Whiskey-Shadow_2cd2db20-0b7c-4f16-b7cf-879d670c3494.png?v=1769078680" },
+      { name: "Buffalo Trace", category: "Kentucky Straight Bourbon", mashbill: "Buffalo Trace Mash Bill #1 (low-rye); exact percentages undisclosed", age: "No age statement", proof: "90", img: "https://cdn.shopify.com/s/files/1/0808/6326/5050/files/201704188_buffalo_trace_shadow_original.png?v=1769078727" },
+      { name: "Colonel E.H. Taylor Small Batch Bourbon (2025)", category: "Kentucky Straight Bourbon (bottled-in-bond)", mashbill: "Buffalo Trace Mash Bill #1 (low-rye); exact percentages undisclosed", age: "No age statement (4 years minimum, per bottled-in-bond rules)", proof: "100", img: "https://cms.buffalotracedistillery.com/wp-content/uploads/2025/11/E.H.TAYLOR_SMALL_BATCH_BOTTLE.png" },
+      { name: "Benchmark Bonded Bourbon", msrp: 19.99, category: "Kentucky Straight Bourbon (bottled-in-bond)", mashbill: "Buffalo Trace Mash Bill #1 (low-rye); exact percentages undisclosed", age: "4 years", proof: "100", img: "https://seelbachs.com/cdn/shop/files/benchmark-bonded-kentucky-straight-bourbon-whiskey-std-d29f05b22b99-f23c1.jpg?v=1790954387" }
     ]
   }
 ];
