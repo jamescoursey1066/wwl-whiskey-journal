@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>xRBEU Catalog Viewer</title>
+<style>
+  :root {
+    --bg: #fafaf7; --panel: #ffffff; --ink: #1a1a1a; --muted: #6b6b6b;
+    --line: #e5e3dd; --accent: #6b3e1f;
+    --tier-S: #d4af37; --tier-A: #4a7c4a; --tier-B: #5b8def;
+    --tier-C: #c9a36b; --tier-D: #a86a4a; --tier-E: #8a4a3a; --tier-F: #9b3838;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.4; font-size: 14px; }
+  header { background: var(--panel); border-bottom: 1px solid var(--line);
+    padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+  h1 { margin: 0 0 4px 0; font-size: 20px; }
+  .subtitle { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .control { display: flex; flex-direction: column; gap: 4px; }
+  .control label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type="text"] { padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--bg); font-size: 14px; min-width: 160px; }
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 16px;
+    cursor: pointer; user-select: none; font-size: 12px; background: var(--panel); transition: all 0.15s; }
+  .chip.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .stats { display: flex; gap: 20px; padding: 12px 24px; background: var(--panel);
+    border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .stat strong { color: var(--ink); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { background: #f4f2ec; font-weight: 600; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.5px; cursor: pointer; position: sticky; top: 0; z-index: 1; user-select: none; }
+  th:hover { background: #ebe8df; }
+  th.img-th { width: 52px; min-width: 52px; cursor: default; padding: 4px 8px; text-align: center; }
+  th.img-th:hover { background: #f4f2ec; }
+  th.sorted { color: var(--accent); }
+  th.sorted::after { content: ""; }
+  th.sorted.asc::after { content: " \25B2"; font-size: 10px; }
+  th.sorted.desc::after { content: " \25BC"; font-size: 10px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.center, th.center { text-align: center; }
+  tbody tr:hover { background: #faf7ee; }
+  .tier-badge { display: inline-block; min-width: 22px; padding: 2px 8px; border-radius: 4px;
+    color: white; font-weight: 700; text-align: center; font-size: 12px; }
+  .tier-S { background: var(--tier-S); color: #3a2d00; }
+  .tier-A { background: var(--tier-A); }
+  .tier-B { background: var(--tier-B); }
+  .tier-C { background: var(--tier-C); }
+  .tier-D { background: var(--tier-D); }
+  .tier-E { background: var(--tier-E); }
+  .tier-F { background: var(--tier-F); }
+  .bbb { font-size: 11px; padding: 2px 6px; border-radius: 3px; background: #f0ede5; color: var(--muted); }
+  .bbb-Bottle { background: #d9efd9; color: #1f5c1f; }
+  .bbb-Bar { background: #fff2cc; color: #6b5208; }
+  .bbb-Bust { background: #f9d4d4; color: #7c1e1e; }
+  .name { font-weight: 500; }
+  .name .notes { color: var(--muted); font-size: 11px; font-style: italic; margin-top: 2px; }
+  @keyframes rowflash { 0% { background: #fff3cf; } 100% { background: transparent; } }
+  tr.row-highlight { animation: rowflash 2.6s ease-out; }
+  tr.row-highlight td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .empty { padding: 32px; text-align: center; color: var(--muted); }
+  footer { padding: 16px 24px; color: var(--muted); font-size: 11px; text-align: center;
+    border-top: 1px solid var(--line); }
+  td.img-td { width: 52px; min-width: 52px; padding: 4px 8px; text-align: center; }
+  .thumb { width: 36px; height: 54px; object-fit: contain; cursor: zoom-in;
+    display: block; margin: 0 auto; border-radius: 3px; }
+  .no-img { display: block; width: 36px; height: 54px; margin: 0 auto;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2054%22%3E%3Cg%20fill%3D%22%23d4d0c8%22%20stroke%3D%22%23b8b4ac%22%20stroke-width%3D%221.5%22%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%2210%22%20height%3D%225%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3Cpath%20d%3D%22M12%2014C4%2020%204%2026%204%2030v18c0%204%204%205%2014%205s14-1%2014-5V30c0-4%200-10-8-16z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")    center/contain no-repeat; }
+  #modal { display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.78); align-items: center; justify-content: center; cursor: zoom-out; }
+  #modal img { max-width: 88vw; max-height: 88vh; object-fit: contain;
+    border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,0.5); cursor: default; }
+  #modal-close { position: absolute; top: 14px; right: 22px; color: white; font-size: 30px;
+    cursor: pointer; line-height: 1; background: none; border: none; padding: 0; }
+
+  .info-btn { display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; margin-left: 6px; padding: 0; border: 1px solid var(--accent);
+    border-radius: 50%; background: var(--panel); color: var(--accent);
+    font: 700 10px/1 Georgia, serif; cursor: pointer; vertical-align: middle; text-transform: none; }
+  .info-btn:hover { background: var(--accent); color: #fff; }
+  #info-modal { display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 24px; }
+  #info-modal.open { display: flex; }
+  .info-card { background: var(--panel); color: var(--ink); max-width: 780px; width: 100%;
+    max-height: 86vh; overflow-y: auto; border-radius: 10px; padding: 22px 26px 26px;
+    box-shadow: 0 14px 50px rgba(0,0,0,0.4); text-align: left; cursor: default; }
+  .info-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .info-eyebrow { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .info-card h2 { margin: 2px 0 0; font-size: 19px; }
+  .info-card h3 { margin: 20px 0 6px; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.7px; color: var(--accent); }
+  .info-card p { margin: 0 0 8px; font-size: 13px; }
+  .info-card ul { margin: 0 0 8px; padding-left: 18px; font-size: 13px; }
+  .info-card li { margin-bottom: 3px; }
+  .info-close { background: none; border: none; color: var(--muted); font-size: 24px;
+    line-height: 1; cursor: pointer; padding: 0 2px; }
+  .info-close:hover { color: var(--ink); }
+  .info-formula { background: #f4f2ec; border: 1px solid var(--line); border-radius: 6px;
+    padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.75; }
+  .info-table { width: 100%; border-collapse: collapse; margin-top: 2px; }
+  .info-table td, .info-table th { border-bottom: 1px solid var(--line); padding: 5px 8px;
+    text-align: left; background: none; position: static; font-size: 12.5px;
+    text-transform: none; letter-spacing: 0; cursor: default; font-weight: 400; }
+  .info-table td:first-child { width: 44px; }
+  .info-table td:nth-child(2) { width: 96px; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .info-note { color: var(--muted); font-size: 12px; margin-top: 14px;
+    border-top: 1px solid var(--line); padding-top: 10px; }
+  .apptabs { display: flex; gap: 4px; padding: 8px 24px 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .apptab { font-size: 13px; font-weight: 600; padding: 8px 16px; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: var(--bg); color: var(--muted); cursor: pointer; }
+  .apptab.on { background: var(--panel); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+  .tabview { display: none; }
+  .tabview.on { display: block; }
+  #fp-frame { width: 100%; height: calc(100vh - 46px); min-height: 640px; border: none; background: var(--bg); display: block; }
+</style>
+</head>
+<body>
+<div class="apptabs">
+  <div class="apptab on" data-tab="catalog">Catalog</div>
+  <div class="apptab" data-tab="fingerprint">Fingerprint</div>
+</div>
+<div class="tabview on" id="view-catalog">
+<header>
+  <h1>xRBEU Catalog</h1>
+  <div class="subtitle" id="anchor-info">Loading&hellip;</div>
+  <div class="controls">
+    <div class="control"><label>Search</label>
+      <input type="text" id="search" placeholder="Whiskey name&hellip;" /></div>
+    <div class="control"><label>Tier</label><div class="chip-row" id="tier-chips"></div></div>
+    <div class="control"><label>BBB</label><div class="chip-row" id="bbb-chips"></div></div>
+    <div class="control"><label>&nbsp;</label>
+      <button id="reset" style="padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:4px;">Reset filters</button></div>
+  </div>
+</header>
+<div class="stats" id="stats"></div>
+<table>
+  <colgroup><col style="width:52px"><col><col><col><col><col><col><col><col><col><col></colgroup>
+  <thead><tr id="header-row"></tr></thead>
+  <tbody id="tbody"></tbody>
+</table>
+<footer>Generated from xRBEU Catalog.xlsx &mdash; re-run <code>generate_catalog_viewer.py</code> after editing.</footer>
+</div>
+<div class="tabview" id="view-fingerprint"><iframe id="fp-frame" title="Whiskey Affinity Fingerprint"></iframe></div>
+<div id="modal">
+  <button id="modal-close" onclick="document.getElementById('modal').style.display='none'">&#x2715;</button>
+  <img id="modal-img" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<div id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  <div class="info-card">
+    <div class="info-head">
+      <div>
+        <div class="info-eyebrow">Rating system</div>
+        <h2 id="info-title">xRBEU &mdash; Exponential Rare Breed Equivalency Unit</h2>
+      </div>
+      <button class="info-close" id="info-close" aria-label="Close">&#x2715;</button>
+    </div>
+    <div id="info-body"></div>
+  </div>
+</div>
+<script>
+const DATA = __DATA__;
+const COLUMNS = [
+  { key: "rank",   label: "Rank",   cls: "center",   fmt: function(v) { return v; } },
+  { key: "tier",   label: "Tier",   cls: "center",   fmt: function(v) { return '<span class="tier-badge tier-' + v + '">' + v + '</span>'; } },
+  { key: "name",   label: "Whiskey",cls: "",         fmt: function(v, row) { return '<div class="name">' + escapeHtml(v) + (row.notes ? '<div class="notes">' + escapeHtml(row.notes) + '</div>' : '') + '</div>'; } },
+  { key: "rating", label: "Rating", cls: "num",      fmt: function(v) { return String(Math.round(v)); } },
+  { key: "price",  label: "Price",  cls: "num",      fmt: function(v) { return '$' + v.toFixed(2); } },
+  { key: "rbeu",   label: "xRBEU<button class=\"info-btn\" type=\"button\" title=\"About the xRBEU rating system\" aria-label=\"About the xRBEU rating system\">i</button>",  cls: "num",      fmt: function(v) { return '<strong>' + v.toFixed(2) + '</strong>'; } },
+  { key: "fair",   label: "Fair $", cls: "num",      fmt: function(v) { return '$' + v.toFixed(2); } },
+  { key: "proof",  label: "Proof",  cls: "num",      fmt: function(v) { return v == null ? '\u2014' : (Math.round(v*10)/10).toString(); } },
+  { key: "ppp",    label: "$/Proof",cls: "num",      fmt: function(v) { return v == null ? '\u2014' : '$' + v.toFixed(2); } },
+  { key: "bbb",    label: "BBB",    cls: "center",   fmt: function(v) { return v ? '<span class="bbb bbb-' + v + '">' + v + '</span>' : '\u2014'; } },
+];
+const TIERS = ["S","A","B","C","D","E","F"];
+const BBB_OPTS = ["Bottle","Bar","Bust"];
+const STORAGE_KEY = "rbeu_catalog_filters_v1";
+const stored = (function() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { return {}; } })();
+const state = { search: stored.search || "", tiers: new Set(stored.tiers || []),
+  bbbs: new Set(stored.bbbs || []), sortKey: stored.sortKey || "rank", sortDir: stored.sortDir || "asc" };
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ search: state.search,
+    tiers: Array.from(state.tiers), bbbs: Array.from(state.bbbs),
+    sortKey: state.sortKey, sortDir: state.sortDir })); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':'&quot;',"'": "&#39;"}[c]; }); }
+function imgCell(r) {
+  if (r.img) {
+    var isShopify = r.img.indexOf('cdn/shop/') !== -1;
+    var sep = r.img.indexOf('?') < 0 ? '?' : '&';
+    var src = isShopify ? r.img + sep + 'width=80' : r.img;
+    var full = isShopify ? r.img + sep + 'width=600' : r.img;
+    return '<img src="' + src + '" loading="lazy" decoding="async" class="thumb" data-full="' + full + '" alt="">'; }
+  return '<span class="no-img"></span>'; }
+function renderHeader() {
+  const row = document.getElementById("header-row");
+  let html = '<th class="img-th"></th>';
+  html += COLUMNS.map(function(c) {
+    const sorted = state.sortKey === c.key;
+    const cls = (c.cls || "") + (sorted ? " sorted " + state.sortDir : "");
+    return '<th data-key="' + c.key + '" class="' + cls.trim() + '">' + c.label + '</th>'; }).join("");
+  row.innerHTML = html;
+  row.querySelectorAll(".info-btn").forEach(function(b) {
+    b.addEventListener("click", function(ev) { ev.stopPropagation(); openInfo(); }); });
+  row.querySelectorAll("th[data-key]").forEach(function(th) {
+    th.addEventListener("click", function() {
+      const key = th.dataset.key;
+      if (state.sortKey === key) { state.sortDir = state.sortDir === "asc" ? "desc" : "asc"; }
+      else { state.sortKey = key; state.sortDir = (key==="name"||key==="tier"||key==="bbb") ? "asc" : "desc"; }
+      persist(); render(); }); }); }
+function renderChips() {
+  const tierEl = document.getElementById("tier-chips");
+  tierEl.innerHTML = TIERS.map(function(t) {
+    return '<span class="chip ' + (state.tiers.has(t) ? "active" : "") + '" data-tier="' + t + '">' + t + '</span>'; }).join("");
+  tierEl.querySelectorAll(".chip").forEach(function(el) {
+    el.addEventListener("click", function() {
+      const t = el.dataset.tier; if (state.tiers.has(t)) { state.tiers.delete(t); } else { state.tiers.add(t); }
+      persist(); render(); }); });
+  const bbbEl = document.getElementById("bbb-chips");
+  bbbEl.innerHTML = BBB_OPTS.map(function(b) {
+    return '<span class="chip ' + (state.bbbs.has(b) ? "active" : "") + '" data-bbb="' + b + '">' + b + '</span>'; }).join("");
+  bbbEl.querySelectorAll(".chip").forEach(function(el) {
+    el.addEventListener("click", function() {
+      const b = el.dataset.bbb; if (state.bbbs.has(b)) { state.bbbs.delete(b); } else { state.bbbs.add(b); }
+      persist(); render(); }); }); }
+function filtered() {
+  const q = state.search.trim().toLowerCase();
+  return DATA.rows.filter(function(r) {
+    if (state.tiers.size > 0 && !state.tiers.has(r.tier)) return false;
+    if (state.bbbs.size > 0 && !state.bbbs.has(r.bbb)) return false;
+    if (q && !r.name.toLowerCase().includes(q) && !(r.notes||"").toLowerCase().includes(q)) return false;
+    return true; }); }
+function sortedRows(rows) {
+  const k = state.sortKey; const d = state.sortDir === "asc" ? 1 : -1;
+  const tierRank = {S:0,A:1,B:2,C:3,D:4,E:5,F:6};
+  return rows.slice().sort(function(a,b) {
+    let av = a[k], bv = b[k];
+    if (k === "tier") { av = tierRank[av]; bv = tierRank[bv]; }
+    if (typeof av === "string") return av.localeCompare(bv) * d;
+    return ((av||0)-(bv||0))*d; }); }
+function renderStats(visible) {
+  const el = document.getElementById("stats");
+  if (visible.length === 0) { el.innerHTML = '<div class="stat">No matches</div>'; return; }
+  const counts = TIERS.map(function(t) { return {t:t, n:visible.filter(function(r){return r.tier===t;}).length}; });
+  const vals = visible.map(function(r){return r.rbeu;}).sort(function(a,b){return a-b;});
+  const median = vals.length%2 ? vals[(vals.length-1)/2] : (vals[vals.length/2-1]+vals[vals.length/2])/2;
+  const avgPrice = visible.reduce(function(s,r){return s+r.price;},0)/visible.length;
+  el.innerHTML = '<div class="stat"><strong>' + visible.length + '</strong> shown / ' + DATA.rows.length + ' total</div>' +
+    '<div class="stat">Median xRBEU: <strong>' + median.toFixed(2) + '</strong></div>' +
+    '<div class="stat">Avg price: <strong>$' + avgPrice.toFixed(0) + '</strong></div>' +
+    counts.map(function(c){return '<div class="stat">'+c.t+': <strong>'+c.n+'</strong></div>';}).join(""); }
+function renderTable(visible) {
+  const tbody = document.getElementById("tbody");
+  if (visible.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="' + (COLUMNS.length+1) + '" class="empty">No whiskeys match your filters.</td></tr>'; return; }
+  tbody.innerHTML = visible.map(function(r) {
+    return '<tr id="exp-' + slug(r.name) + '"><td class="img-td">' + imgCell(r) + '</td>' +
+      COLUMNS.map(function(c) {
+        return '<td class="' + (c.cls||"") + '">' + c.fmt(r[c.key],r) + '</td>'; }).join("") + '</tr>'; }).join(""); }
+function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+function focusHash() {
+  var h = decodeURIComponent(location.hash || ''); if (h.indexOf('#exp-') !== 0) return;
+  var el = document.getElementById(h.slice(1));
+  if (!el) { state.search=''; state.tiers.clear(); state.bbbs.clear(); persist(); render();
+    el = document.getElementById(h.slice(1)); }
+  if (el) { el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.classList.remove('row-highlight'); void el.offsetWidth; el.classList.add('row-highlight'); } }
+function render() { renderHeader(); renderChips(); const visible=sortedRows(filtered()); renderStats(visible); renderTable(visible); }
+document.getElementById("tbody").addEventListener("click", function(e) {
+  const img = e.target.closest(".thumb"); if (!img) return;
+  document.getElementById("modal-img").src = img.getAttribute("data-full");
+  document.getElementById("modal").style.display = "flex"; });
+document.getElementById("modal").addEventListener("click", function() {
+  document.getElementById("modal").style.display = "none"; });
+document.getElementById("search").value = state.search;
+document.getElementById("search").addEventListener("input", function(e) { state.search=e.target.value; persist(); render(); });
+document.getElementById("reset").addEventListener("click", function() {
+  state.search=""; state.tiers.clear(); state.bbbs.clear();
+  state.sortKey="rank"; state.sortDir="asc";
+  document.getElementById("search").value=""; persist(); render(); });
+document.getElementById("anchor-info").textContent =
+  "Anchors: WT R" + DATA.anchors.wt_rating + " = $" + DATA.anchors.wt_price.toFixed(2) + " \u00b7 " +
+  "Top R" + DATA.anchors.top_rating + " = $" + DATA.anchors.top_price.toFixed(2) + " \u00b7 " +
+  "k = " + DATA.anchors.k;
+
+function openInfo() { document.getElementById("info-modal").classList.add("open"); }
+function closeInfo() { document.getElementById("info-modal").classList.remove("open"); }
+document.getElementById("info-close").addEventListener("click", closeInfo);
+document.getElementById("info-modal").addEventListener("click", function(e) {
+  if (e.target.id === "info-modal") { closeInfo(); } });
+document.addEventListener("keydown", function(e) { if (e.key === "Escape") { closeInfo(); } });
+(function buildInfo() {
+  var a = DATA.anchors;
+  var wtP = "$" + a.wt_price.toFixed(2), topP = "$" + a.top_price.toFixed(2);
+  var tiers = [
+    ["S", "1.75 and up", "On your shelf at all times; perfect for your palate"],
+    ["A", "1.00 – 1.74", "Buy on sight and show off your whiskey savvy"],
+    ["B", "0.85 – 0.99", "Seek it out if you're building a bigger collection"],
+    ["C", "0.65 – 0.84", "Raw rating matters most here; watch your wallet"],
+    ["D", "0.50 – 0.64", "Overpriced for what you get; look for alternatives"],
+    ["E", "0.30 – 0.49", "Vastly overpriced and/or undistinguished; avoid"],
+    ["F", "under 0.30", "Here be dragons; stay out of this value wasteland"]
+  ];
+  var rowsHtml = tiers.map(function(t) {
+    return '<tr><td><span class="tier-badge tier-' + t[0] + '">' + t[0] + '</span></td>' +
+           '<td>' + t[1] + '</td><td>' + t[2] + '</td></tr>'; }).join("");
+  document.getElementById("info-body").innerHTML =
+    '<p>xRBEU is a <strong>value</strong> score, not a quality score. It asks one question: for what this bottle costs, how does the quality you actually get compare with what that money <em>ought</em> to buy?</p>' +
+
+    '<h3>The benchmark</h3>' +
+    '<p>Wild Turkey Rare Breed is the reference bottle — the everyday high-water mark for quality per dollar. Everything is measured in multiples of it, which is what the &ldquo;Rare Breed Equivalency Unit&rdquo; means. The curve is pinned to two live anchors:</p>' +
+    '<ul><li><strong>Rare Breed:</strong> rating ' + a.wt_rating + ' at ' + wtP + ' (read from the catalog, so it moves when that row does)</li>' +
+    '<li><strong>Top shelf:</strong> a perfect ' + a.top_rating + ' at ' + topP + '</li></ul>' +
+
+    '<h3>The curve</h3>' +
+    '<p>Between those anchors fair price rises <em>exponentially</em> with rating: each additional rating point costs a fixed <em>percentage</em> more, not a fixed number of dollars. That matches how whiskey is actually priced — the last few points of quality cost far more than the first — and it keeps the score from flattering cheap bottles or punishing every top-shelf pour.</p>' +
+    '<div class="info-formula">' +
+    'k &nbsp;=&nbsp; ln(' + topP + ' ÷ ' + wtP + ') ÷ (' + a.top_rating + ' − ' + a.wt_rating + ') &nbsp;=&nbsp; ' + a.k + '<br>' +
+    'Fair $ (rating r) &nbsp;=&nbsp; ' + wtP + ' × e<sup>k × (r − ' + a.wt_rating + ')</sup><br>' +
+    '<strong>xRBEU &nbsp;=&nbsp; Fair $ &nbsp;÷&nbsp; actual price</strong>' +
+    '</div>' +
+
+    '<h3>Reading the score</h3>' +
+    '<ul>' +
+    '<li><strong>1.00</strong> — priced exactly where the curve says it should be.</li>' +
+    '<li><strong>Above 1.00</strong> — better than fair value. A 2.00 delivers about twice the quality its price would normally buy.</li>' +
+    '<li><strong>Below 1.00</strong> — overpriced for what is in the bottle. A 0.50 costs about double what it is worth.</li>' +
+    '</ul>' +
+
+    '<h3>Tiers</h3>' +
+    '<table class="info-table"><tbody>' + rowsHtml + '</tbody></table>' +
+
+    '<h3>How the other columns relate</h3>' +
+    '<ul>' +
+    '<li><strong>Rating</strong> — a 100-point scale (a t8ke 6.3 is stored as 63). Ratings are the only subjective input; everything else is computed.</li>' +
+    '<li><strong>Fair $</strong> — what the curve says this bottle should cost at its rating. xRBEU is simply that divided by the price.</li>' +
+    '<li><strong>$/Proof</strong> — price per proof point (MSRP ÷ proof). A rating-free sanity check on what you are paying for alcohol.</li>' +
+    '<li><strong>BBB</strong> — the verdict: Bottle (buy it), Bar (order a pour), Bust (skip it).</li>' +
+    '</ul>' +
+
+    '<div class="info-note">Prices here are MSRP, so these scores measure shelf-price value. The spreadsheet also tracks a Street xRBEU computed the same way from real market prices. Because the model is anchored on the live Rare Breed row, every score in the catalog re-scales automatically if that bottle’s rating or price changes.</div>';
+})();
+render();
+window.addEventListener('hashchange', focusHash);
+focusHash();
+(function(){
+  var frameLoaded=false;
+  function activate(tab){
+    document.querySelectorAll('.apptab').forEach(function(t){ t.classList.toggle('on', t.dataset.tab===tab); });
+    document.getElementById('view-catalog').classList.toggle('on', tab==='catalog');
+    document.getElementById('view-fingerprint').classList.toggle('on', tab==='fingerprint');
+    if (tab==='fingerprint' && !frameLoaded) { document.getElementById('fp-frame').src='affinity_fingerprint.html'; frameLoaded=true; }
+  }
+  document.querySelectorAll('.apptab').forEach(function(t){ t.addEventListener('click', function(){ var tb=t.dataset.tab; activate(tb); history.replaceState(null,'', tb==='fingerprint' ? '#fingerprint' : location.pathname); }); });
+  activate((location.hash||'')==='#fingerprint' ? 'fingerprint' : 'catalog');
+})();
+</script>
+</body>
+</html>

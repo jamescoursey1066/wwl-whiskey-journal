@@ -2,7 +2,7 @@
 """
 xRBEU Catalog - Add Whiskey Agent
 Adds a new whiskey entry to the xRBEU Catalog spreadsheet.
-Usage: python add_whiskey.py "Whiskey Name" <rating_0_100> <msrp> "notes" "bbb"
+Usage: python add_whiskey.py "Whiskey Name" <rating_0_100> <msrp> "notes" "bbb" [proof]
   bbb: bottle | bar | bust
 Example: python add_whiskey.py "Buffalo Trace" 85 29.99 "Classic benchmark bourbon" "bottle"
 """
@@ -43,8 +43,9 @@ def tier_from_rbeu(rbeu):
     if rbeu >= 1.75: return "S"
     elif rbeu >= 1.00: return "A"
     elif rbeu >= 0.85: return "B"
-    elif rbeu >= 0.70: return "C"
+    elif rbeu >= 0.65: return "C"
     elif rbeu >= 0.50: return "D"
+    elif rbeu >= 0.30: return "E"
     else: return "F"
 
 # ── Spreadsheet logic ───────────────────────────────────────────────────────────
@@ -73,7 +74,7 @@ def apply_cell_style(cell, bold=False, h_align=None, number_format=None):
 
 VALID_BBB = {"bottle", "bar", "bust"}
 
-def add_whiskey(name, rating, price, notes="", bbb=""):
+def add_whiskey(name, rating, price, notes="", bbb="", proof=None):
     """Add a new whiskey entry to the xRBEU Catalog spreadsheet."""
 
     if not os.path.exists(SPREADSHEET_PATH):
@@ -127,7 +128,7 @@ def add_whiskey(name, rating, price, notes="", bbb=""):
     tier_formula = (
         f'=IF(F{new_row}="","",IF(F{new_row}>=1.75,"S",'
         f'IF(F{new_row}>=1,"A",IF(F{new_row}>=0.85,"B",'
-        f'IF(F{new_row}>=0.7,"C",IF(F{new_row}>=0.5,"D","F"))))))'
+        f'IF(F{new_row}>=0.65,"C",IF(F{new_row}>=0.5,"D",IF(F{new_row}>=0.3,"E","F")))))))'
     )
     cell = ws.cell(row=new_row, column=7, value=tier_formula)
     apply_cell_style(cell, h_align="center")
@@ -141,6 +142,11 @@ def add_whiskey(name, rating, price, notes="", bbb=""):
     if notes:
         cell = ws.cell(row=new_row, column=9, value=notes)
         apply_cell_style(cell)
+
+    # ── Column P: Proof ───────────────────────────────────────────────────────
+    if proof is not None:
+        cell = ws.cell(row=new_row, column=16, value=float(proof))
+        apply_cell_style(cell, h_align="center", number_format="0.0")
 
     wb.save(SPREADSHEET_PATH)
 
@@ -188,5 +194,6 @@ if __name__ == "__main__":
         rating=float(sys.argv[2]),
         price=float(sys.argv[3]),
         notes=sys.argv[4] if len(sys.argv) > 4 else "",
-        bbb=sys.argv[5] if len(sys.argv) > 5 else ""
+        bbb=sys.argv[5] if len(sys.argv) > 5 else "",
+        proof=float(sys.argv[6]) if len(sys.argv) > 6 else None
     )

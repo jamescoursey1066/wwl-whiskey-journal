@@ -18,7 +18,7 @@ Maintain the xRBEU Catalog: a ranked whiskey rating spreadsheet with an interact
 When adding any new whiskey entry, **all four steps below are mandatory**:
 
 ### 1. Add the spreadsheet entry
-Run `add_whiskey.py` with the whiskey's name, rating (0–100 scale), MSRP, notes, and BBB classification.
+Run `add_whiskey.py` with the whiskey's name, rating (0–100 scale), MSRP, notes, and BBB classification, and proof (stored in column P). Column Q holds age statement where known.
 
 ### 2. Find a bottle image *(required — do not skip)*
 Search for an image of the specific bottle being added:
@@ -55,4 +55,4 @@ Ratings use a **100-point scale** (e.g. a t8ke 6.3 is stored as 63). The WT row-
 `xRBEU = fair_price(rating) / actual_price`  
 Values > 1.0 = better than fair value; < 1.0 = overpriced.
 
-**Tier thresholds:** S ≥ 1.75 · A ≥ 1.00 · B ≥ 0.85 · C ≥ 0.70 · D ≥ 0.50 · F < 0.50
+**Tier thresholds:** S ≥ 1.75 · A ≥ 1.00 · B ≥ 0.85 · C ≥ 0.65 · D ≥ 0.50 · E ≥ 0.30 · F < 0.30
