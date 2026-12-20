@@ -17,7 +17,7 @@ Maintain the xRBEU Catalog: a ranked whiskey rating spreadsheet with an interact
 
 ## Adding a New Whiskey Record — Required Steps
 
-When adding any new whiskey entry, **all four steps below are mandatory**:
+When adding any new whiskey entry, **all five steps below are mandatory**:
 
 ### 1. Add the spreadsheet entry
 Run `add_whiskey.py` with the whiskey's name, rating (0–100 scale), MSRP, notes, and BBB classification, and proof (stored in column P). Column Q holds age statement where known.
@@ -40,6 +40,12 @@ If no image can be found after a thorough search, set the value to `null` and no
 ### 4. Regenerate the catalog viewer
 Run `python3 generate_catalog_viewer.py` to rebuild `catalog_viewer.html` with the new entry and its thumbnail.
 Then run `python3 generate_affinity_fingerprint.py` to rebuild `affinity_fingerprint.html`. If it reports guessed tags, check the new entry's category and build style in `affinity_tags.json` and run it again.
+
+### 5. Publish the tasting card and tasting map (whenever they exist)
+Every new entry gets checked for both of these. They live on Jim's PC, so connect his device (folder `C:\Users\james\OneDrive\Documents\Claude\Projects`) if it isn't already:
+- **Tasting card:** `Whiskey Reviews\WWL Tasting Cards\<Whiskey Name>.md`. Add it to `journal.html`'s `const NOTES = {...}` as `"<xlsx name>":{event:"<event>",text:"<card body below the --- line>",fl:{grain,fruit,floral,sweet,spice,smoke,oak,rich}}`, after the last entry. `event` is the card's **Event:** (WWL Sanctioned Tasting name, matching `events-data.js`) or else the producer/distillery as other entries do. `fl` is a 0-10 flavour profile for the card's radar wheel, judged from the card and the map's tags.
+- **Tasting map:** `Whiskey Website\Tasting Maps\<name>.html`. Copy it into the repo's `Tasting Maps/` folder and add `"<xlsx name>":"<file name>.html"` to `MAP_FILES` in `journal.html`.
+- File names can differ slightly from the xlsx name, so search both folders for the brand before deciding one doesn't exist. If neither exists, say so in the reply.
 
 ## Other Important Rules
 
