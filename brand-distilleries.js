@@ -50,6 +50,7 @@ window.WWL_BRANDS = [
   ["Green River", "Green River Distilling Co."],
   ["Hard Truth", "Hard Truth Distilling Co."],
   ["Heaven Hill", "Heaven Hill Distillery"],
+  ["Koval", "Koval Distillery"],
   ["Heaven's Door", "Heaven's Door Spirits"],
   ["Hibiki", "Suntory"],
   ["Hirsch", "Hirsch (sourced)", 1],

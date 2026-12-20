@@ -45,6 +45,7 @@ Then run `python3 generate_affinity_fingerprint.py` to rebuild `affinity_fingerp
 Every new entry gets checked for both of these. They live on Jim's PC, so connect his device (folder `C:\Users\james\OneDrive\Documents\Claude\Projects`) if it isn't already:
 - **Tasting card:** `Whiskey Reviews\WWL Tasting Cards\<Whiskey Name>.md`. Add it to `journal.html`'s `const NOTES = {...}` as `"<xlsx name>":{event:"<event>",text:"<card body below the --- line>",fl:{grain,fruit,floral,sweet,spice,smoke,oak,rich}}`, after the last entry. `event` is the card's **Event:** (WWL Sanctioned Tasting name, matching `events-data.js`) or else the producer/distillery as other entries do. `fl` is a 0-10 flavour profile for the card's radar wheel, judged from the card and the map's tags.
 - **Tasting map:** `Whiskey Website\Tasting Maps\<name>.html`. Copy it into the repo's `Tasting Maps/` folder and add `"<xlsx name>":"<file name>.html"` to `MAP_FILES` in `journal.html`.
+- **Tasting Notes dropdowns:** in `journal.html`, a card's event only shows in the "WWL Sanctioned Events" dropdown if it's in `SANCTIONED_EVENTS`, so add any new event name there. Add `"<xlsx name>": "<producer>"` to `PRODUCER_MAP` so the expression's producer appears in the "Producers" dropdown. If the brand is new, also add `["<Brand>", "<Distillery>"]` to `brand-distilleries.js`.
 - File names can differ slightly from the xlsx name, so search both folders for the brand before deciding one doesn't exist. If neither exists, say so in the reply.
 
 ## Other Important Rules

@@ -573,7 +573,7 @@ function radarSVG(fl){
 }
 
 // ─── NOTES ──────────────────────────────────────────────────────────
-const SANCTIONED_EVENTS=new Set(["American Whiskey Frontiers","European Expressions","Finished Bourbons","Full Proof","Japanese Elegance","Over A Barrel","Wheated Whispers","Whiskey Cryptids","World-Wide Whiskies"]);
+const SANCTIONED_EVENTS=new Set(["American Whiskey Frontiers","European Expressions","Finished Bourbons","Full Proof","Japanese Elegance","Over A Barrel","Wheated Whispers","Whiskey Cryptids","World-Wide Whiskies","Against The Grain"]);
 const PRODUCER_MAP={
     "Legent Yamazaki Cask Finished Blended Whiskey":  "Legent",
     "Shenk\u0027s Homestead 2025 Release":  "Michter\u0027s Distillery",
@@ -659,7 +659,8 @@ const PRODUCER_MAP={
     "Woodford Reserve Baccarat Edition":  "Woodford Reserve",
     "Michter\u0027s 10-Year Single Barrel Rye":  "Michter\u0027s Distillery",
     "Central Waters 8-Year Bourbon":  "Central Waters",
-    "Still Austin The Musician Straight Bourbon Whiskey":  "Still Austin Whiskey Co."
+    "Still Austin The Musician Straight Bourbon Whiskey":  "Still Austin Whiskey Co.",
+    "Koval Single Barrel Millet Whiskey":  "Koval Distillery"
 };
 // Sanctioned event for a note (only thematic events count; producer tags don't).
 function noteEvent(n){return SANCTIONED_EVENTS.has(n.event)?n.event:null;}
