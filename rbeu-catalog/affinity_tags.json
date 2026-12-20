@@ -1190,5 +1190,11 @@
   "Tsukuriwake Infinity Japanese Whisky": {
     "category": "Japanese",
     "build": []
+  },
+  "Koval Single Barrel Millet Whiskey": {
+    "category": "US Blend/Other",
+    "build": [
+      "Single barrel / cask"
+    ]
   }
 }
